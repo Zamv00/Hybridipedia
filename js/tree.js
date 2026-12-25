@@ -27,7 +27,7 @@ export function drawTree(svg, tree, species, a, b) {
   const pathB = pathTo(tree, b);
   const split = pathA.findLast(node => pathB.includes(node));
   const onPath = new Set([...pathA, ...pathB].filter(node => !(pathA.includes(node) && pathB.includes(node))));
-  const right = svg.clientWidth - 130;
+  const right = svg.clientWidth - 138;
   const x = node => 8 + (1 - (node.age ?? 0) / tree.age) * (right - 8);
   const lines = [];
   const labels = [];
