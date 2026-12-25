@@ -1,0 +1,16 @@
+{ "age": 10.8, "children": [
+  { "age": 6.4, "children": [
+    { "age": 3.7, "children": [
+      { "age": 2.9, "children": [ { "age": 2.1, "children": ["lion", "jaguar"] }, "leopard" ] },
+      { "age": 2.9, "children": ["tiger", "snow"] } ] },
+    "clouded" ] },
+  { "age": 8.5, "children": [
+    { "age": 5.6, "children": ["caracal", "serval"] },
+    { "age": 8.0, "children": [
+      "ocelot",
+      { "age": 7.2, "children": [
+        { "age": 3.2, "children": ["bobcat", "lynx"] },
+        { "age": 6.7, "children": [
+          { "age": 4.9, "children": ["puma", "cheetah"] },
+          { "age": 6.2, "children": ["leopardcat", "cat"] } ] } ] } ] } ] }
+] }

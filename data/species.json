@@ -1,0 +1,17 @@
+{
+  "lion": { "name": "lion", "latin": "Panthera leo" },
+  "jaguar": { "name": "jaguar", "latin": "Panthera onca" },
+  "leopard": { "name": "leopard", "latin": "Panthera pardus" },
+  "tiger": { "name": "tiger", "latin": "Panthera tigris" },
+  "snow": { "name": "snow leopard", "latin": "Panthera uncia" },
+  "clouded": { "name": "clouded leopard", "latin": "Neofelis nebulosa" },
+  "caracal": { "name": "caracal", "latin": "Caracal caracal" },
+  "serval": { "name": "serval", "latin": "Leptailurus serval" },
+  "ocelot": { "name": "ocelot", "latin": "Leopardus pardalis" },
+  "bobcat": { "name": "bobcat", "latin": "Lynx rufus" },
+  "lynx": { "name": "Canada lynx", "latin": "Lynx canadensis" },
+  "puma": { "name": "puma", "latin": "Puma concolor" },
+  "cheetah": { "name": "cheetah", "latin": "Acinonyx jubatus" },
+  "leopardcat": { "name": "leopard cat", "latin": "Prionailurus bengalensis" },
+  "cat": { "name": "domestic cat", "latin": "Felis catus" }
+}
