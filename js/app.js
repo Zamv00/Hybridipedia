@@ -1,3 +1,4 @@
+import { compareHtml, estimatePercent } from './compare.js';
 import { drawTree, splitAge } from './tree.js';
 
 const load = async name => (await fetch(`data/${name}.json`)).json();
@@ -12,8 +13,7 @@ const ANSWERS = {
   plausible: 'Never documented, but plausible',
   improbable: 'Improbable',
 };
-// Soglia provvisoria, in milioni di anni dalla separazione.
-const PLAUSIBLE_UNDER = 7;
+const COMPARISON_SOURCES = ['anage', 'wiki-leopardus', 'karyotypes'];
 
 let father = 'lion';
 let mother = 'tiger';
@@ -23,23 +23,31 @@ function findHybrid() {
     || (h.bothWays && h.father === mother && h.mother === father));
 }
 
-function estimate(age) {
-  const reverse = hybrids.find(h => h.answer === 'documented' && h.father === mother && h.mother === father);
-  if (reverse) return {
-    answer: 'plausible',
-    text: `The opposite cross is documented: it is the ${reverse.name}. With the parents this way round we have found no record.`,
-    sources: reverse.sources,
-  };
-  if (age < PLAUSIBLE_UNDER) return {
-    answer: 'plausible',
-    text: 'We have found no record of this cross, but the two species are fairly close relatives. This is an estimate based on how recently they split.',
-    sources: ['wiki-felid'],
+function findOpposite() {
+  return hybrids.find(h => h.answer === 'documented' && h.father === mother && h.mother === father);
+}
+
+function unrecorded(opposite, plausible) {
+  if (opposite) return {
+    text: `The opposite cross is documented: it is the ${opposite.name}. With the parents this way round we have found no record.`,
+    sources: opposite.sources,
   };
   return {
-    answer: 'improbable',
-    text: 'We have found no record of this cross. The longer two species have been apart, the less likely it is that an embryo develops. A few distant cats have still managed it, so this is an estimate, not a proof.',
+    text: plausible
+      ? 'We have found no record of this cross, but the two species have enough in common to make it possible.'
+      : 'We have found no record of this cross, and the two species are very different. A few distant cats have still managed it.',
     sources: ['wiki-felid'],
   };
+}
+
+function findResult(age) {
+  const known = findHybrid();
+  if (known?.answer === 'documented') return known;
+  const opposite = findOpposite();
+  const parents = [species[father], species[mother], age];
+  const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed });
+  const result = { answer: plausible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, plausible)) };
+  return { ...result, comparison: compareHtml(...parents, label), sources: [...result.sources, ...COMPARISON_SOURCES] };
 }
 
 function resultHtml(result) {
@@ -58,7 +66,8 @@ function resultHtml(result) {
       <p>${result.text}</p>
       ${facts}
       ${result.answer === 'documented' && !photo ? '<p><small>No free photo found yet.</small></p>' : ''}
-    </div>`;
+    </div>
+    ${result.comparison ?? ''}`;
 }
 
 const link = (url, text) => `<a href="${url}">${text}</a>`;
@@ -85,10 +94,10 @@ function showParent(role, id, other) {
 
 function render() {
   const age = splitAge(tree, father, mother);
-  const result = findHybrid() ?? estimate(age);
+  const result = findResult(age);
   showParent('father', father, mother);
   showParent('mother', mother, father);
-  $('result').className = result.photo ? 'result photo' : 'result';
+  $('result').className = result.photo || result.comparison ? 'result wide' : 'result';
   $('result').innerHTML = resultHtml(result);
   showSources(result);
   $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${age} million years ago.`;

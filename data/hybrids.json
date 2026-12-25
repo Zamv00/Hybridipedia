@@ -59,7 +59,7 @@
     "males": "Not known", "females": "Can be fertile", "record": "Wild, Minnesota, Maine and New Brunswick",
     "text": "One of the few cat hybrids found in the wild, where the ranges of the two species meet. DNA showed that the mothers were lynxes. One female hybrid was seen with three kittens.",
     "sources": ["homyack", "wiki-felid"] },
-  { "father": "tiger", "mother": "leopard", "bothWays": true, "answer": "doubtful",
+  { "father": "tiger", "mother": "leopard", "bothWays": true, "answer": "doubtful", "attemptsFailed": true,
     "text": "With a tiger father, the known attempts ended in stillborn or premature cubs. With a leopard father there are only old stories from India and a zoo claim, never confirmed.",
     "sources": ["wiki-panthera", "messy-tiger-leopard"] },
   { "father": "tiger", "mother": "jaguar", "answer": "doubtful",
