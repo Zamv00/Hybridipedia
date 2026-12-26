@@ -10,7 +10,7 @@ const title = id => capital(species[id].name);
 
 const ANSWERS = {
   documented: 'Documented',
-  doubtful: 'Doubtful',
+  doubtful: 'Claimed, never confirmed',
   plausible: 'Never documented, but plausible',
   improbable: 'Improbable',
 };
@@ -67,7 +67,7 @@ function resultHtml(result) {
     ${photo ? `<figure><img src="img/${result.photo}.jpg" alt="${result.name}"><small>Photo: ${photo.by || 'unknown author'}, ${photo.lic}</small></figure>` : ''}
     <div>
       <span class="answer">${ANSWERS[result.answer]}</span>
-      <h2>${result.name ?? 'No known hybrid'}</h2>
+      <h2>${result.name ?? (result.answer === 'doubtful' ? 'No confirmed hybrid' : 'No known hybrid')}</h2>
       <p>${result.text}</p>
       ${facts}
       ${result.answer === 'documented' && !photo ? '<p><small>No free photo found yet.</small></p>' : ''}
