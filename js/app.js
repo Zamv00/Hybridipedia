@@ -35,7 +35,7 @@ function unrecorded(opposite, plausible) {
   return {
     text: plausible
       ? 'We have found no record of this cross, but the two species have enough in common to make it possible.'
-      : 'We have found no record of this cross, and the two species are very different. A few distant cats have still managed it.',
+      : 'We have found no record of this cross, and the two species are very different. A few distant felids have still managed it.',
     sources: ['wiki-felid'],
   };
 }
