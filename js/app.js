@@ -1,4 +1,4 @@
-import { compareHtml, estimatePercent } from './compare.js';
+import { compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
 import { drawTree, splitAge } from './tree.js';
 
@@ -43,15 +43,15 @@ function unrecorded(opposite, plausible) {
 
 function findResult(age) {
   const known = findHybrid();
+  const parents = [species[father], species[mother], age];
   if (known?.answer === 'documented') {
     const why = sterility(known);
-    return { ...known, why, sources: [...known.sources, ...(why?.sources ?? [])] };
+    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? []), ...COMPARISON_SOURCES] };
   }
   const opposite = findOpposite();
-  const parents = [species[father], species[mother], age];
   const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed });
   const result = { answer: plausible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, plausible)) };
-  return { ...result, comparison: compareHtml(...parents, label), sources: [...result.sources, ...COMPARISON_SOURCES] };
+  return { ...result, comparison: estimateHtml(...parents, label), sources: [...result.sources, ...COMPARISON_SOURCES] };
 }
 
 function resultHtml(result) {
@@ -72,7 +72,7 @@ function resultHtml(result) {
       ${facts}
       ${result.answer === 'documented' && !photo ? '<p><small>No free photo found yet.</small></p>' : ''}
     </div>
-    ${result.comparison ?? ''}`;
+    ${result.comparison}`;
 }
 
 const link = (url, text) => `<a href="${url}">${text}</a>`;
@@ -102,7 +102,6 @@ function render() {
   const result = findResult(age);
   showParent('father', father, mother);
   showParent('mother', mother, father);
-  $('result').className = result.photo || result.comparison ? 'result wide' : 'result';
   $('result').innerHTML = resultHtml(result);
   showSources(result);
   $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${age} million years ago.`;
