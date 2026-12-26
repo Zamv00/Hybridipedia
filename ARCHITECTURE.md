@@ -7,6 +7,7 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `index.html` | struttura della pagina |
 | `style.css` | tutti gli stili, colori in cima |
 | `js/app.js` | scelta delle specie, risposta, elenco, fonti e foto |
+| `js/fertility.js` | perché i maschi, o tutti e due i sessi, sono sterili |
 | `js/estimate.js` | formula della stima in percentuale |
 | `js/compare.js` | stima e confronto tra le due specie, da mostrare |
 | `js/tree.js` | albero evolutivo: disegno e distanza tra due specie |

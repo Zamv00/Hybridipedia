@@ -1,4 +1,5 @@
 import { compareHtml, estimatePercent } from './compare.js';
+import { sterility } from './fertility.js';
 import { drawTree, splitAge } from './tree.js';
 
 const load = async name => (await fetch(`data/${name}.json`)).json();
@@ -42,7 +43,10 @@ function unrecorded(opposite, plausible) {
 
 function findResult(age) {
   const known = findHybrid();
-  if (known?.answer === 'documented') return known;
+  if (known?.answer === 'documented') {
+    const why = sterility(known);
+    return { ...known, why, sources: [...known.sources, ...(why?.sources ?? [])] };
+  }
   const opposite = findOpposite();
   const parents = [species[father], species[mother], age];
   const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed });
@@ -57,7 +61,8 @@ function resultHtml(result) {
       <dt>Male offspring</dt><dd>${result.males}</dd>
       <dt>Female offspring</dt><dd>${result.females}</dd>
       <dt>Record</dt><dd>${result.record}</dd>
-    </dl>` : '';
+    </dl>
+    ${result.why ? `<h3>${result.why.title}</h3><p>${result.why.text}</p>` : ''}` : '';
   return `
     ${photo ? `<figure><img src="img/${result.photo}.jpg" alt="${result.name}"><small>Photo: ${photo.by || 'unknown author'}, ${photo.lic}</small></figure>` : ''}
     <div>
