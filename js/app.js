@@ -2,8 +2,15 @@ import { compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
 import { drawTree, splitAge } from './tree.js';
 
+const FILES = ['species', 'tree', 'hybrids', 'sources', 'credits'];
 const load = async name => (await fetch(`data/${name}.json`)).json();
-const [species, tree, hybrids, sources, credits] = await Promise.all(['species', 'tree', 'hybrids', 'sources', 'credits'].map(load));
+
+async function loadFamily([id, texts]) {
+  const data = await Promise.all(FILES.map(file => load(`${id}/${file}`)));
+  return { ...texts, ...Object.fromEntries(FILES.map((file, i) => [file, data[i]])) };
+}
+
+const families = await Promise.all(Object.entries(await load('families')).map(loadFamily));
 const $ = id => document.getElementById(id);
 const capital = text => text[0].toUpperCase() + text.slice(1);
 const title = id => capital(species[id].name);
@@ -14,10 +21,10 @@ const ANSWERS = {
   plausible: 'Never documented, but plausible',
   improbable: 'Improbable',
 };
-const COMPARISON_SOURCES = ['anage', 'wiki-leopardus', 'karyotypes'];
 
-let father = 'lion';
-let mother = 'tiger';
+let family = families[0];
+let { species, tree, hybrids, sources, credits } = family;
+let [father, mother] = family.start;
 
 function findHybrid() {
   return hybrids.find(h => (h.father === father && h.mother === mother)
@@ -36,8 +43,8 @@ function unrecorded(opposite, plausible) {
   return {
     text: plausible
       ? 'We have found no record of this cross, but the two species have enough in common to make it possible.'
-      : 'We have found no record of this cross, and the two species are very different. A few distant felids have still managed it.',
-    sources: ['wiki-felid'],
+      : `We have found no record of this cross, and the two species are very different. ${family.distantPairs}`,
+    sources: family.noRecordSources,
   };
 }
 
@@ -45,13 +52,13 @@ function findResult(age) {
   const known = findHybrid();
   const parents = [species[father], species[mother], age];
   if (known?.answer === 'documented') {
-    const why = sterility(known);
-    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? []), ...COMPARISON_SOURCES] };
+    const why = sterility(known, family);
+    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? []), ...family.comparisonSources] };
   }
   const opposite = findOpposite();
   const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed });
   const result = { answer: plausible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, plausible)) };
-  return { ...result, comparison: estimateHtml(...parents, label), sources: [...result.sources, ...COMPARISON_SOURCES] };
+  return { ...result, comparison: estimateHtml(...parents, label, family), sources: [...result.sources, ...family.comparisonSources] };
 }
 
 function resultHtml(result) {
@@ -108,21 +115,33 @@ function render() {
   drawTree($('tree'), tree, species, father, mother);
 }
 
+function showFamily(next) {
+  family = next;
+  ({ species, tree, hybrids, sources, credits } = family);
+  document.title = `${family.name} - Hybridipedia`;
+  $('title').textContent = family.title;
+  $('tree-note').innerHTML = family.treeNote;
+  $('father').innerHTML = $('mother').innerHTML = Object.keys(species).map(id => `<option value="${id}">${title(id)}</option>`).join('');
+  $('known').innerHTML = hybrids.filter(h => h.answer === 'documented').map(h =>
+    `<a href="#${h.father}-${h.mother}"><b>${h.name}</b><span>${title(h.father)} × ${species[h.mother].name}</span></a>`).join('');
+  $('families').innerHTML = families.length > 1 ? families.map(f =>
+    `<a href="#${f.start.join('-')}"${f === family ? ' aria-current="true"' : ''}>${f.name}</a>`).join('') : '';
+}
+
 function readHash() {
   const [f, m] = location.hash.slice(1).split('-');
-  if (species[f] && species[m] && f !== m) [father, mother] = [f, m];
+  const found = families.find(({ species }) => species[f] && species[m]);
+  if (found && f !== m) {
+    if (found !== family) showFamily(found);
+    [father, mother] = [f, m];
+  }
   render();
 }
 
-const options = Object.entries(species).map(([id]) => `<option value="${id}">${title(id)}</option>`).join('');
-$('father').innerHTML = options;
-$('mother').innerHTML = options;
 $('father').onchange = $('mother').onchange = () => { location.hash = `${$('father').value}-${$('mother').value}`; };
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 
-$('known').innerHTML = hybrids.filter(h => h.answer === 'documented').map(h =>
-  `<a href="#${h.father}-${h.mother}"><b>${h.name}</b><span>${title(h.father)} × ${species[h.mother].name}</span></a>`).join('');
-
 addEventListener('hashchange', readHash);
 addEventListener('resize', () => drawTree($('tree'), tree, species, father, mother));
+showFamily(family);
 readHash();

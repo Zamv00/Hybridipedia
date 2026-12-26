@@ -39,15 +39,15 @@ export function compareHtml(a, b, age) {
     </div>`;
 }
 
-export function estimateHtml(a, b, age, label) {
+export function estimateHtml(a, b, age, label, family) {
   return `
     <div class="compare estimate">
       <strong>${label}</strong>
-      <p>Our rough estimate that a cub could be born if the two mated. No study has measured it.</p>
+      <p>Our rough estimate that a ${family.young} could be born if the two mated. No study has measured it.</p>
       ${tableHtml(a, b, age)}
       <details>
         <summary>How we get the number</summary>
-        <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. A failed attempt halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. The formula gives most documented hybrids a higher number than other pairs, but not all: ocelot and puma get only 15%, and their cubs were born.</p>
+        <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. A failed attempt halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. ${family.estimateLimits}</p>
       </details>
     </div>`;
 }

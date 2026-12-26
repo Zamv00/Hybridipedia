@@ -1,0 +1,17 @@
+{
+  "felids": {
+    "name": "Felids",
+    "title": "Can these two felids have a hybrid?",
+    "start": ["lion", "tiger"],
+    "young": "cub",
+    "distantPairs": "A few distant felids have still managed it.",
+    "noRecordSources": ["wiki-felid"],
+    "comparisonSources": ["anage", "wiki-leopardus", "karyotypes"],
+    "estimateLimits": "The formula gives most documented hybrids a higher number than other pairs, but not all: ocelot and puma get only 15%, and their cubs were born.",
+    "sterileMales": {
+      "text": "A study of two hybrid cat breeds found that in the testes of sterile males the genes on the X chromosome were too active.",
+      "sources": ["haldane", "davis"]
+    },
+    "treeNote": "Tree after <a href=\"https://doi.org/10.1101/gr.186668.114\">Li et al. 2016</a>, average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years. Where three branches start together, their order is uncertain."
+  }
+}

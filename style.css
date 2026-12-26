@@ -24,6 +24,10 @@ small, i { color: var(--soft); font-size: 15px }
 header, .result, .tree, .known, footer { padding: clamp(24px, 4vw, 52px) max(16px, calc((100% - 1160px) / 2)) }
 header { background: var(--band); color: #fff; padding-block: 18px 22px }
 header strong { display: block; margin-bottom: 14px }
+#families:empty { display: none }
+#families { display: flex; gap: 20px; margin-bottom: 14px }
+#families a { color: #c4d6cc }
+#families a[aria-current] { color: #fff; font-weight: 700; text-decoration: none }
 
 .pick { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--band); color: #fff; padding-bottom: 20px }
 .pick > div { display: grid; align-content: start }
