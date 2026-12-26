@@ -1,16 +1,16 @@
-{ "age": 13.8, "children": [
-  { "age": 9.3, "children": [
-    { "age": 5.3, "children": [
+{ "age": 13.8, "group": "Living felids", "children": [
+  { "age": 9.3, "group": "Pantherinae", "children": [
+    { "age": 5.3, "group": "Panthera", "genus": true, "children": [
       { "age": 3.8, "children": [ { "age": 3.4, "children": ["lion", "leopard"] }, "jaguar" ] },
       "tiger",
       "snow" ] },
     "clouded" ] },
-  { "age": 11.7, "children": [
-    { "age": 7.4, "children": ["caracal", "serval"] },
+  { "age": 11.7, "group": "Felinae", "children": [
+    { "age": 7.4, "group": "Caracal lineage", "children": ["caracal", "serval"] },
     { "age": 10.6, "children": [
       "ocelot",
       { "age": 10.2, "children": [
-        { "age": 6.1, "children": ["bobcat", "lynx"] },
-        { "age": 5.7, "children": ["puma", "cheetah"] },
+        { "age": 6.1, "group": "Lynx", "genus": true, "children": ["bobcat", "lynx"] },
+        { "age": 5.7, "group": "Puma lineage", "children": ["puma", "cheetah"] },
         { "age": 8.3, "children": ["leopardcat", "cat"] } ] } ] } ] }
 ] }

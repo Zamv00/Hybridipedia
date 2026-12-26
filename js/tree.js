@@ -36,21 +36,29 @@ export function drawTree(svg, tree, species, a, b) {
   const pathB = pathTo(tree, b);
   const split = pathA.findLast(node => pathB.includes(node));
   const onPath = new Set([...pathA, ...pathB].filter(node => !(pathA.includes(node) && pathB.includes(node))));
-  const right = svg.clientWidth - 138;
-  const x = node => 8 + (1 - (node.age ?? 0) / tree.age) * (right - 8);
+  const right = svg.clientWidth - 124;
+  const x = node => 2 + (1 - (node.age ?? 0) / tree.age) * (right - 2);
   const lines = [];
   const labels = [];
+  const groups = [];
   let row = 0;
 
-  function place(node) {
+  // Il nome sta sul lato esterno del ramo, dove non passano altre linee.
+  function placeGroup(node, y, below) {
+    const position = node === tree ? { x: x(node) + 12, y: y - 10 } : { x: x(node) - 3, y: y + (below ? 17 : -8), 'text-anchor': 'end' };
+    groups.push([node.group, { ...position, class: node.genus ? 'group genus' : 'group' }]);
+  }
+
+  function place(node, below) {
     if (typeof node === 'string') {
       const y = ROW * row++ + 18;
       labels.push([node, y]);
       return y;
     }
-    const ys = node.children.map(place);
+    const ys = node.children.map((child, i) => place(child, i === node.children.length - 1));
     const y = (ys[0] + ys.at(-1)) / 2;
     node.children.forEach((child, i) => lines.push({ on: onPath.has(child), d: `M${x(node)} ${y}V${ys[i]}H${x(child)}` }));
+    if (node.group) placeGroup(node, y, below);
     if (node === split) lines.dot = { cx: x(node), cy: y, r: 7 };
     return y;
   }
@@ -61,6 +69,7 @@ export function drawTree(svg, tree, species, a, b) {
   // Le linee evidenziate per ultime, altrimenti le grigie le coprono.
   lines.sort((l, m) => l.on - m.on).forEach(l => add(svg, 'path', { d: l.d, class: l.on ? 'on' : '' }));
   add(svg, 'circle', lines.dot);
+  for (const [name, attributes] of groups) add(svg, 'text', attributes, name);
   for (const [id, y] of labels) add(svg, 'text', { x: right + 10, y: y + 5, class: id === a || id === b ? 'on' : '' }, species[id].name.replace(/^./, c => c.toUpperCase()));
   svg.style.height = `${ROW * row + 54}px`;
 }

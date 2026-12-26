@@ -63,11 +63,13 @@ summary { cursor: pointer; padding-block: 10px }
 
 .tree { padding-top: 0 }
 .tree p { margin-block: 8px 20px }
-.tree svg { display: block; width: 100%; height: 520px }
+.tree svg { display: block; width: 100%; height: 520px; overflow: visible }
 .tree path { fill: none; stroke: var(--line); stroke-width: 2 }
 .tree path.guide { stroke-width: 1; stroke-dasharray: 2 5 }
 .tree path.on { stroke: var(--accent); stroke-width: 4 }
 .tree text { fill: var(--soft); font-size: 15px }
+.tree text.group { font-size: 12px; opacity: .75 }
+.tree text.genus { font-style: italic }
 .tree text.on { fill: var(--ink); font-weight: 700 }
 .tree circle { fill: var(--accent) }
 
@@ -87,6 +89,7 @@ a { color: inherit }
 @media (max-width: 620px) {
   #swap { top: calc((100vw - 4px) / 3 - 22px); width: 44px; height: 44px }
   table { font-size: 15px }
+  .tree text.group { font-size: 11px }
   .result, footer { grid-template-columns: 1fr }
   #known { grid-template-columns: 1fr 1fr }
 }

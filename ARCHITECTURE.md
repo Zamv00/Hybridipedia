@@ -13,7 +13,7 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `js/tree.js` | albero evolutivo: disegno e distanza tra due specie |
 | `data/families.json` | nome, testi e fonti propri di ogni famiglia |
 | `data/<famiglia>/species.json` | nome comune e scientifico, cromosomi, peso e gravidanza (da AnAge), per id |
-| `data/<famiglia>/tree.json` | albero evolutivo: ogni nodo ha l'età in milioni di anni |
+| `data/<famiglia>/tree.json` | albero evolutivo: ogni nodo ha l'età in milioni di anni e, se esiste, il nome del gruppo che ne discende |
 | `data/<famiglia>/hybrids.json` | incroci documentati o dubbi, con padre, madre e id delle fonti |
 | `data/<famiglia>/sources.json` | titolo, provenienza e link di ogni fonte |
 | `data/<famiglia>/credits.json` | autore, licenza e link di ogni foto |
