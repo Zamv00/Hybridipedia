@@ -1,5 +1,6 @@
 const SVG = 'http://www.w3.org/2000/svg';
 const ROW = 32;
+const TICK_YEARS = 5;
 
 export function pathTo(node, id) {
   if (node === id) return [node];
@@ -20,6 +21,14 @@ function add(svg, tag, attributes, text = '') {
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
   element.textContent = text;
   svg.append(element);
+}
+
+function drawScale(svg, age, x, bottom) {
+  for (let years = 0; years <= age; years += TICK_YEARS) {
+    add(svg, 'path', { d: `M${x({ age: years })} 4V${bottom}`, class: 'guide' });
+    add(svg, 'text', { x: x({ age: years }), y: bottom + 18, 'text-anchor': 'middle' }, years || 'Today');
+  }
+  add(svg, 'text', { x: x({ age: age / 2 }), y: bottom + 42, 'text-anchor': 'middle' }, 'Million years ago');
 }
 
 export function drawTree(svg, tree, species, a, b) {
@@ -48,9 +57,10 @@ export function drawTree(svg, tree, species, a, b) {
 
   svg.replaceChildren();
   place(tree);
+  drawScale(svg, tree.age, x, ROW * row + 4);
   // Le linee evidenziate per ultime, altrimenti le grigie le coprono.
   lines.sort((l, m) => l.on - m.on).forEach(l => add(svg, 'path', { d: l.d, class: l.on ? 'on' : '' }));
   add(svg, 'circle', lines.dot);
   for (const [id, y] of labels) add(svg, 'text', { x: right + 10, y: y + 5, class: id === a || id === b ? 'on' : '' }, species[id].name.replace(/^./, c => c.toUpperCase()));
-  svg.style.height = `${ROW * row + 8}px`;
+  svg.style.height = `${ROW * row + 54}px`;
 }

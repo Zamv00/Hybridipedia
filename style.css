@@ -61,6 +61,7 @@ summary { cursor: pointer; padding-block: 10px }
 .tree p { margin-block: 8px 20px }
 .tree svg { display: block; width: 100%; height: 520px }
 .tree path { fill: none; stroke: var(--line); stroke-width: 2 }
+.tree path.guide { stroke-width: 1; stroke-dasharray: 2 5 }
 .tree path.on { stroke: var(--accent); stroke-width: 4 }
 .tree text { fill: var(--soft); font-size: 15px }
 .tree text.on { fill: var(--ink); font-weight: 700 }
