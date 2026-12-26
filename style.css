@@ -36,7 +36,8 @@ header strong { display: block; margin-bottom: 14px }
 .pick > div:last-child :is(label, select, i) { margin-inline: 16px max(16px, calc((100vw - 1160px) / 2)) }
 .pick i { color: #c4d6cc }
 .pick select { height: 48px; background: #12382c; color: #fff; border: 0; border-bottom: 2px solid #fff; padding: 0; font: 700 clamp(16px, 2.6vw, 26px) 'Schibsted Grotesk', system-ui, sans-serif; cursor: pointer }
-#swap { position: absolute; left: 50%; top: calc((100vw - 4px) / 6); translate: -50% -50%; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #12382c; cursor: pointer }
+#swap { position: absolute; left: 50%; top: calc((100vw - 4px) / 6); translate: -50% -50%; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #c4d6cc; color: #12382c; cursor: pointer; transition: scale .15s }
+@media (hover: hover) { #swap:hover { scale: 1.1 } }
 
 .result { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 28px clamp(24px, 4vw, 56px) }
 .result figure ~ .compare { grid-column: 1 / -1 }
