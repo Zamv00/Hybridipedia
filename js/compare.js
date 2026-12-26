@@ -1,4 +1,5 @@
 import { estimate, ratio } from './estimate.js';
+import { ageText } from './tree.js';
 
 const PLAUSIBLE_FROM = 20;
 
@@ -26,7 +27,7 @@ function tableHtml(a, b, age) {
           ${row('Chromosomes', a.chromosomes, b.chromosomes, a.chromosomes === b.chromosomes ? 'Same' : 'Different')}
           ${row('Weight', `${a.kg} kg`, `${b.kg} kg`, closeness(ratio(a.kg, b.kg), 1.5, 4))}
           ${row('Pregnancy', `${a.pregnancy} days`, `${b.pregnancy} days`, closeness(ratio(a.pregnancy, b.pregnancy), 1.08, 1.3))}
-          <tr><th scope="row">Split</th><td colspan="2">${age} million years ago</td><td class="${age < 7 ? '' : 'apart'}">${age < 7 ? 'Close relatives' : 'Distant'}</td></tr>
+          <tr><th scope="row">Split</th><td colspan="2">${ageText(age)}</td><td class="${age < 7 ? '' : 'apart'}">${age < 7 ? 'Close relatives' : 'Distant'}</td></tr>
         </tbody>
       </table>`;
 }

@@ -24,8 +24,8 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 - La coppia scelta sta nell'indirizzo: `#padre-madre`, per esempio `#lion-tiger`. La famiglia si ricava dalle due specie.
 - Se la coppia è in `hybrids.json` si mostra quella voce. `bothWays` vale per tutti e due i versi.
 - Il confronto tra le specie si mostra sempre, la stima in percentuale solo se l'ibrido non è documentato. Da 20% in su è plausibile, sotto è improbabile.
-- La stima parte da 90 e scende per ogni differenza: tempo dalla separazione, cromosomi, peso, gravidanza. Un tentativo fallito (`attemptsFailed`) la dimezza, l'incrocio inverso documentato aggiunge 20 punti. I pesi sono scelti da noi: sugli ibridi documentati dà valori più alti nell'88% dei confronti, ma ocelot e puma restano al 15%.
-- L'albero segue Li et al. 2016, le età sono le medie di TimeTree arrotondate. Dove TimeTree dà la stessa età a più separazioni, i rami partono dallo stesso nodo.
+- La stima parte da 90 e scende per ogni differenza: tempo dalla separazione, cromosomi, peso, gravidanza. Un tentativo fallito (`attemptsFailed`) la dimezza, l'incrocio inverso documentato aggiunge 20 punti. I pesi sono scelti da noi: sugli ibridi documentati dà valori più alti nel 91% dei confronti, ma ocelot e puma restano al 15%.
+- L'albero segue Li et al. 2016, le età sono le medie di TimeTree arrotondate. Il gatto domestico parte dal gatto selvatico africano 10.000 anni fa. Dove TimeTree dà la stessa età a più separazioni, i rami partono dallo stesso nodo.
 
 ## Aggiungere
 

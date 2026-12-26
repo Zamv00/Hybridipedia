@@ -8,9 +8,19 @@
   { "age": 11.7, "group": "Felinae", "children": [
     { "age": 7.4, "group": "Caracal lineage", "children": ["caracal", "serval"] },
     { "age": 10.6, "children": [
-      "ocelot",
+      { "age": 4.5, "group": "Leopardus", "genus": true, "children": [
+        { "age": 2.1, "children": ["ocelot", "margay"] },
+        { "age": 2.4, "children": ["oncilla", "geoffroy"] } ] },
       { "age": 10.2, "children": [
         { "age": 6.1, "group": "Lynx", "genus": true, "children": ["bobcat", "lynx"] },
         { "age": 5.7, "group": "Puma lineage", "children": ["puma", "cheetah"] },
-        { "age": 8.3, "children": ["leopardcat", "cat"] } ] } ] } ] }
+        { "age": 8.3, "children": [
+          { "age": 3.3, "group": "Prionailurus", "genus": true, "children": ["leopardcat", "fishing"] },
+          { "age": 4.4, "group": "Felis", "genus": true, "children": [
+            "jungle",
+            { "age": 3.0, "children": [
+              "sand",
+              { "age": 1.9, "children": [
+                "wildcat",
+                { "age": 0.01, "children": ["lybica", "cat"] } ] } ] } ] } ] } ] } ] } ] }
 ] }

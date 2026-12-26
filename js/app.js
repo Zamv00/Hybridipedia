@@ -1,6 +1,6 @@
 import { compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
-import { drawTree, splitAge } from './tree.js';
+import { ageText, drawTree, splitAge } from './tree.js';
 
 const FILES = ['species', 'tree', 'hybrids', 'sources', 'credits'];
 const load = async name => (await fetch(`data/${name}.json`)).json();
@@ -111,7 +111,7 @@ function render() {
   showParent('mother', mother, father);
   $('result').innerHTML = resultHtml(result);
   showSources(result);
-  $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${age} million years ago.`;
+  $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${ageText(age)}.`;
   drawTree($('tree'), tree, species, father, mother);
 }
 

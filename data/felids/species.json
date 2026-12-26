@@ -13,5 +13,13 @@
   "puma": { "name": "puma", "latin": "Puma concolor", "chromosomes": 38, "kg": 63, "pregnancy": 92 },
   "cheetah": { "name": "cheetah", "latin": "Acinonyx jubatus", "chromosomes": 38, "kg": 54, "pregnancy": 88 },
   "leopardcat": { "name": "leopard cat", "latin": "Prionailurus bengalensis", "chromosomes": 38, "kg": 5, "pregnancy": 62 },
-  "cat": { "name": "domestic cat", "latin": "Felis catus", "chromosomes": 38, "kg": 3.9, "pregnancy": 65 }
+  "cat": { "name": "domestic cat", "latin": "Felis catus", "chromosomes": 38, "kg": 3.9, "pregnancy": 65 },
+  "margay": { "name": "margay", "latin": "Leopardus wiedii", "chromosomes": 36, "kg": 3.7, "pregnancy": 81 },
+  "oncilla": { "name": "oncilla", "latin": "Leopardus tigrinus", "chromosomes": 36, "kg": 2.3, "pregnancy": 75 },
+  "geoffroy": { "name": "Geoffroy's cat", "latin": "Leopardus geoffroyi", "chromosomes": 36, "kg": 4, "pregnancy": 75 },
+  "fishing": { "name": "fishing cat", "latin": "Prionailurus viverrinus", "chromosomes": 38, "kg": 10.7, "pregnancy": 72 },
+  "jungle": { "name": "jungle cat", "latin": "Felis chaus", "chromosomes": 38, "kg": 10, "pregnancy": 60 },
+  "sand": { "name": "sand cat", "latin": "Felis margarita", "chromosomes": 38, "kg": 2.8, "pregnancy": 67 },
+  "wildcat": { "name": "European wildcat", "latin": "Felis silvestris", "chromosomes": 38, "kg": 5.5, "pregnancy": 64 },
+  "lybica": { "name": "African wildcat", "latin": "Felis lybica", "chromosomes": 38, "kg": 5.5, "pregnancy": 64 }
 }

@@ -6,7 +6,7 @@
   "wiki-felid": { "title": "Felid hybrids", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Felid_hybrids" },
   "wiki-leopardus": { "title": "Leopardus, for the number of chromosomes", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Leopardus" },
   "karyotypes": { "title": "Cat Genomic Resources: Karyotypes", "where": "University of Missouri", "url": "https://cvm.missouri.edu/research/feline-genetics-and-comparative-medicine-laboratory/feline-genome-project-research-resources/cat-genomic-resources-karyotypes/" },
-  "anage": { "title": "AnAge database, for weight and pregnancy", "where": "Human Ageing Genomic Resources", "url": "https://genomics.senescence.info/species/" },
+  "anage": { "title": "AnAge database, for weight and pregnancy", "where": "Human Ageing Genomic Resources, where the European and African wildcat share one entry", "url": "https://genomics.senescence.info/species/" },
   "wiki-savannah": { "title": "Savannah cat", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Savannah_cat" },
   "wiki-bengal": { "title": "Bengal cat", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Bengal_cat" },
   "wiki-caracat": { "title": "Caracat", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Caracat" },
@@ -26,5 +26,18 @@
   "messy-serval": { "title": "Serval and caracal hybrids", "where": "Messybeast", "url": "http://messybeast.com/genetics/hyb-serval-caracal.htm" },
   "messy-tiger-leopard": { "title": "Hybrids between leopards and tigers", "where": "Messybeast", "url": "http://messybeast.com/genetics/hyb-leopxtiger.htm" },
   "messy-tiger-jaguar": { "title": "Hybrids between jaguars and tigers", "where": "Messybeast", "url": "http://messybeast.com/genetics/hyb-jagxtiger.htm" },
-  "messy-bobcat": { "title": "Domestic and bobcat hybrids", "where": "Messybeast", "url": "http://www.messybeast.com/small-hybrids/rufus-lynx-hybrids.htm" }
+  "messy-bobcat": { "title": "Domestic and bobcat hybrids", "where": "Messybeast", "url": "http://www.messybeast.com/small-hybrids/rufus-lynx-hybrids.htm" },
+  "wiki-chausie": { "title": "Chausie", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chausie" },
+  "wiki-wildcat": { "title": "European wildcat", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/European_wildcat" },
+  "wiki-lybica": { "title": "African wildcat", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/African_wildcat" },
+  "trigo": { "title": "Molecular Data Reveal Complex Hybridization and a Cryptic Species of Neotropical Wild Cat (abstract)", "where": "T. Trigo et al., Current Biology, 2013", "url": "https://doi.org/10.1016/j.cub.2013.10.046" },
+  "li": { "title": "Phylogenomic evidence for ancient hybridization in the genomes of living cats (Felidae)", "where": "G. Li et al., Genome Research, 2016", "url": "https://doi.org/10.1101/gr.186668.114" },
+  "messy-ocelot": { "title": "Ocelot, margay, oncilla and Geoffroy's cat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/genetics/hyb-ocelotmargayoncilla.htm" },
+  "messy-small": { "title": "Hybrid small cats", "where": "Messybeast", "url": "http://messybeast.com/genetics/hybrid-smallcats.htm" },
+  "messy-geoffroy": { "title": "Domestic and Geoffroy's cat, jaguarundi and fishing cat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/geoffroy-jaguarundi-hybrids.htm" },
+  "messy-oncilla": { "title": "Domestic and oncilla hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/nigripes-oncilla-hybrids.htm" },
+  "messy-margay": { "title": "Domestic and leopard cat, margay and ocelot hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/bengalensis-margay-hybrids.htm" },
+  "messy-jungle": { "title": "Domestic and jungle cat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/chaus-hybrids.htm" },
+  "messy-sand": { "title": "Domestic and sand cat hybrids", "where": "Messybeast", "url": "http://messybeast.com/small-hybrids/margarita-hybrids.htm" },
+  "messy-wildcat": { "title": "Domestic and wildcat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/libyca-hybrids.htm" }
 }

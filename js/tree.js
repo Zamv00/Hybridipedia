@@ -16,6 +16,10 @@ export function splitAge(tree, a, b) {
   return pathTo(tree, a).findLast(node => pathB.includes(node)).age;
 }
 
+export function ageText(age) {
+  return age < 1 ? `${(age * 1e6).toLocaleString('en')} years ago` : `${age} million years ago`;
+}
+
 function add(svg, tag, attributes, text = '') {
   const element = document.createElementNS(SVG, tag);
   for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
@@ -44,8 +48,8 @@ export function drawTree(svg, tree, species, a, b) {
   let row = 0;
 
   // Il nome sta sul lato esterno del ramo, dove non passano altre linee.
-  function placeGroup(node, y, below) {
-    const position = node === tree ? { x: x(node) + 12, y: y - 10 } : { x: x(node) - 3, y: y + (below ? 17 : -8), 'text-anchor': 'end' };
+  function placeGroup(node, y, below, top) {
+    const position = node === tree ? { x: x(node) + 6, y: top + 17 } : { x: x(node) - 3, y: y + (below ? 17 : -8), 'text-anchor': 'end' };
     groups.push([node.group, { ...position, class: node.genus ? 'group genus' : 'group' }]);
   }
 
@@ -58,7 +62,7 @@ export function drawTree(svg, tree, species, a, b) {
     const ys = node.children.map((child, i) => place(child, i === node.children.length - 1));
     const y = (ys[0] + ys.at(-1)) / 2;
     node.children.forEach((child, i) => lines.push({ on: onPath.has(child), d: `M${x(node)} ${y}V${ys[i]}H${x(child)}` }));
-    if (node.group) placeGroup(node, y, below);
+    if (node.group) placeGroup(node, y, below, ys[0]);
     if (node === split) lines.dot = { cx: x(node), cy: y, r: 7 };
     return y;
   }
