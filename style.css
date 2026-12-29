@@ -49,6 +49,7 @@ header h1 { flex-basis: 100% }
 }
 
 #picker { width: min(1100px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; scroll-padding-top: 150px; border: 0; border-radius: 14px; background: var(--bg); color: var(--ink) }
+html:has(#picker[open]) { overflow: hidden; scrollbar-gutter: stable }
 #picker::backdrop { background: #000a }
 :where(#picker) :is(button, input) { font: inherit; color: inherit; background: none; border: 0 }
 :where(#picker) button { cursor: pointer }
