@@ -1,6 +1,7 @@
 import { compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
-import { ageText, drawTree, splitAge } from './tree.js';
+import { createSections } from './sections.js';
+import { ageText, splitAge } from './tree.js';
 
 const FILES = ['species', 'tree', 'hybrids', 'sources', 'credits'];
 const load = async name => (await fetch(`data/${name}.json`)).json();
@@ -22,6 +23,8 @@ const ANSWERS = {
   improbable: 'Improbable',
 };
 
+const showSections = createSections(families, $('trees'), $('known'));
+
 let family = families[0];
 let { species, tree, hybrids, sources, credits } = family;
 let [father, mother] = family.start;
@@ -35,11 +38,20 @@ function findOpposite() {
   return hybrids.find(h => h.answer === 'documented' && h.father === mother && h.mother === father);
 }
 
-function unrecorded(opposite, plausible) {
+// Coppie senza ibridi noti di cui però una fonte parla.
+function findNote() {
+  return family.pairNotes?.find(({ groups }) => {
+    const [a, b] = [father, mother].map(id => groups.findIndex(group => group.includes(id)));
+    return a >= 0 && b >= 0 && a !== b;
+  });
+}
+
+function unrecorded(opposite, note, plausible) {
   if (opposite) return {
     text: `The opposite cross is documented: it is the ${opposite.name}. With the parents this way round we have found no record.`,
     sources: opposite.sources,
   };
+  if (note) return note;
   return {
     text: plausible
       ? 'We have found no record of this cross, but the two species have enough in common to make it possible.'
@@ -51,14 +63,16 @@ function unrecorded(opposite, plausible) {
 function findResult(age) {
   const known = findHybrid();
   const parents = [species[father], species[mother], age];
+  const comparisonSources = [...family.comparisonSources, species[father].source, species[mother].source].filter(Boolean);
   if (known?.answer === 'documented') {
     const why = sterility(known, family);
-    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? []), ...family.comparisonSources] };
+    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? []), ...comparisonSources] };
   }
   const opposite = findOpposite();
-  const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed });
-  const result = { answer: plausible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, plausible)) };
-  return { ...result, comparison: estimateHtml(...parents, label, family), sources: [...result.sources, ...family.comparisonSources] };
+  const note = findNote();
+  const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.believedImpossible });
+  const result = { answer: plausible && !note?.believedImpossible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, note, plausible)) };
+  return { ...result, comparison: estimateHtml(...parents, label, family), sources: [...result.sources, ...comparisonSources] };
 }
 
 function resultHtml(result) {
@@ -90,7 +104,7 @@ function photoCredit(id, result) {
 }
 
 function showSources(result) {
-  $('sources').innerHTML = result.sources.map(id =>
+  $('sources').innerHTML = [...new Set(result.sources)].map(id =>
     `<li>${link(sources[id].url, sources[id].title)}. ${sources[id].where}</li>`).join('');
   $('photos').innerHTML = [father, mother, result.photo].filter(Boolean)
     .map(id => photoCredit(id, result)).join('');
@@ -112,7 +126,7 @@ function render() {
   $('result').innerHTML = resultHtml(result);
   showSources(result);
   $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${ageText(age)}.`;
-  drawTree($('tree'), tree, species, father, mother);
+  showSections({ family, father, mother });
 }
 
 function showFamily(next) {
@@ -120,10 +134,7 @@ function showFamily(next) {
   ({ species, tree, hybrids, sources, credits } = family);
   document.title = `${family.name} - Hybridipedia`;
   $('title').textContent = family.title;
-  $('tree-note').innerHTML = family.treeNote;
   $('father').innerHTML = $('mother').innerHTML = Object.keys(species).map(id => `<option value="${id}">${title(id)}</option>`).join('');
-  $('known').innerHTML = hybrids.filter(h => h.answer === 'documented').map(h =>
-    `<a href="#${h.father}-${h.mother}"><b>${h.name}</b><span>${title(h.father)} × ${species[h.mother].name}</span></a>`).join('');
   $('families').innerHTML = families.length > 1 ? families.map(f =>
     `<a href="#${f.start.join('-')}"${f === family ? ' aria-current="true"' : ''}>${f.name}</a>`).join('') : '';
 }
@@ -142,6 +153,5 @@ $('father').onchange = $('mother').onchange = () => { location.hash = `${$('fath
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 
 addEventListener('hashchange', readHash);
-addEventListener('resize', () => drawTree($('tree'), tree, species, father, mother));
 showFamily(family);
 readHash();

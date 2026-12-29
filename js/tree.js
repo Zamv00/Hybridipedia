@@ -36,11 +36,11 @@ function drawScale(svg, age, x, bottom) {
 }
 
 export function drawTree(svg, tree, species, a, b) {
-  const pathA = pathTo(tree, a);
-  const pathB = pathTo(tree, b);
+  const pathA = a ? pathTo(tree, a) : [];
+  const pathB = b ? pathTo(tree, b) : [];
   const split = pathA.findLast(node => pathB.includes(node));
   const onPath = new Set([...pathA, ...pathB].filter(node => !(pathA.includes(node) && pathB.includes(node))));
-  const right = svg.clientWidth - 124;
+  const right = svg.clientWidth - 150;
   const x = node => 2 + (1 - (node.age ?? 0) / tree.age) * (right - 2);
   const lines = [];
   const labels = [];
@@ -72,7 +72,7 @@ export function drawTree(svg, tree, species, a, b) {
   drawScale(svg, tree.age, x, ROW * row + 4);
   // Le linee evidenziate per ultime, altrimenti le grigie le coprono.
   lines.sort((l, m) => l.on - m.on).forEach(l => add(svg, 'path', { d: l.d, class: l.on ? 'on' : '' }));
-  add(svg, 'circle', lines.dot);
+  if (lines.dot) add(svg, 'circle', lines.dot);
   for (const [name, attributes] of groups) add(svg, 'text', attributes, name);
   for (const [id, y] of labels) add(svg, 'text', { x: right + 10, y: y + 5, class: id === a || id === b ? 'on' : '' }, species[id].name.replace(/^./, c => c.toUpperCase()));
   svg.style.height = `${ROW * row + 54}px`;
