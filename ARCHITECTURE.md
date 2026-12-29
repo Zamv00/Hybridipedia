@@ -9,7 +9,7 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `js/app.js` | scelta delle specie, risposta, elenco, fonti e foto |
 | `js/fertility.js` | perché i maschi, o tutti e due i sessi, sono sterili |
 | `js/estimate.js` | formula della stima in percentuale |
-| `js/compare.js` | tabella di confronto e, senza un ibrido documentato, la stima |
+| `js/compare.js` | tabella di confronto e, senza un ibrido documentato, la stima con la sua barra |
 | `js/sections.js` | albero e ibridi documentati, con una voce apribile per famiglia |
 | `js/tree.js` | albero evolutivo: disegno e distanza tra due specie |
 | `data/families.json` | nome, testi e fonti propri di ogni famiglia |

@@ -2,11 +2,13 @@ import { estimate, ratio } from './estimate.js';
 import { ageText } from './tree.js';
 
 const PLAUSIBLE_FROM = 20;
+const UNDER_FIVE_BAR = 2;
 
 export function estimatePercent(a, b, age, evidence) {
   const exact = estimate(a, b, age, evidence);
   const percent = Math.round(exact / 5) * 5;
-  return { label: exact < 5 ? 'Under 5%' : `About ${percent}%`, plausible: percent >= PLAUSIBLE_FROM };
+  const shown = exact < 5 ? { label: 'Under 5%', bar: UNDER_FIVE_BAR } : { label: `About ${percent}%`, bar: percent };
+  return { ...shown, plausible: percent >= PLAUSIBLE_FROM };
 }
 
 function closeness(value, similarUpTo, farFrom) {
@@ -47,10 +49,11 @@ export function compareHtml(a, b, age) {
     </div>`;
 }
 
-export function estimateHtml(a, b, age, label, family) {
+export function estimateHtml(a, b, age, { label, bar }, family) {
   return `
     <div class="compare estimate">
       <strong>${label}</strong>
+      <div class="bar" aria-hidden="true"><span style="--percent: ${bar}%"></span></div>
       <p>Our rough estimate that a ${family.young} could be born if the two mated. No study has measured it.</p>
       ${tableHtml(a, b, age)}
       <details>
@@ -58,4 +61,19 @@ export function estimateHtml(a, b, age, label, family) {
         <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. A failed attempt, or a source that believes the cross impossible, halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. ${family.estimateLimits}</p>
       </details>
     </div>`;
+}
+
+// Di solito la barra è sotto lo schermo: se partisse subito, l'animazione finirebbe prima di vederla.
+const whenSeen = new IntersectionObserver(entries => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    target.classList.add('seen');
+    whenSeen.unobserve(target);
+  }
+}, { threshold: 1 });
+
+export function animateBar(container) {
+  whenSeen.disconnect();
+  const bar = container.querySelector('.bar');
+  if (bar) whenSeen.observe(bar);
 }

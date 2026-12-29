@@ -1,4 +1,4 @@
-import { compareHtml, estimateHtml, estimatePercent } from './compare.js';
+import { animateBar, compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
 import { createSections } from './sections.js';
 import { ageText, splitAge } from './tree.js';
@@ -70,9 +70,9 @@ function findResult(age) {
   }
   const opposite = findOpposite();
   const note = findNote();
-  const { label, plausible } = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.believedImpossible });
-  const result = { answer: plausible && !note?.believedImpossible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, note, plausible)) };
-  return { ...result, comparison: estimateHtml(...parents, label, family), sources: [...result.sources, ...comparisonSources] };
+  const guess = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.believedImpossible });
+  const result = { answer: guess.plausible && !note?.believedImpossible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, note, guess.plausible)) };
+  return { ...result, comparison: estimateHtml(...parents, guess, family), sources: [...result.sources, ...comparisonSources] };
 }
 
 function resultHtml(result) {
@@ -124,6 +124,7 @@ function render() {
   showParent('father', father, mother);
   showParent('mother', mother, father);
   $('result').innerHTML = resultHtml(result);
+  animateBar($('result'));
   showSources(result);
   $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${ageText(age)}.`;
   showSections({ family, father, mother });

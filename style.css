@@ -43,7 +43,6 @@ header h1 { flex-basis: 100% }
   #swap:hover { scale: 1.1 }
   #families a:hover { scale: 1.07; border-color: #c4d6cc }
 }
-@media (prefers-reduced-motion: reduce) { #swap, #families a { transition: none; scale: none !important } }
 
 .result { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 28px clamp(24px, 4vw, 56px) }
 .result figure ~ .compare { grid-column: 1 / -1 }
@@ -60,6 +59,9 @@ dd { margin: 0; font-weight: 500 }
 
 .estimate strong { font-size: clamp(34px, 5vw, 52px); line-height: 1.1 }
 .estimate p { color: var(--soft); font-size: 15px; margin-top: 4px }
+.bar { height: 14px; margin: 12px 0 14px; border-radius: 7px; background: var(--line); overflow: hidden }
+.bar span { display: block; width: 0; height: 100%; border-radius: 7px; background: var(--accent); transition: width 1.2s ease-out }
+.bar.seen span { width: var(--percent) }
 table { width: 100%; border-collapse: collapse; margin: 18px 0 6px }
 th, td { padding: 9px 12px 9px 0; text-align: left; font-weight: 500 }
 thead th, tbody th { color: var(--soft); font-weight: 400 }
@@ -107,3 +109,5 @@ a { color: inherit }
   .result, footer { grid-template-columns: 1fr }
   .hybrids { grid-template-columns: 1fr 1fr }
 }
+
+@media (prefers-reduced-motion: reduce) { #swap, #families a, .bar span { transition: none; scale: none !important } }
