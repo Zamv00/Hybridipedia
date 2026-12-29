@@ -80,14 +80,14 @@
   "url": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg"
  },
  "arcticfox": {
-  "by": "Jonatan Pie",
-  "lic": "CC0",
-  "url": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg"
+  "by": "Thom Doeleman (cropped)",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/317980699"
  },
  "kitfox": {
-  "by": "California Department of Water Resources",
-  "lic": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:San_Joaquin_Kit_fox_B-40-13_08_20_1993.jpg"
+  "by": "Jan Ebr and Ivana Ebrová",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/70765573"
  },
  "swiftfox": {
   "by": "Abujoy",
@@ -128,5 +128,20 @@
   "by": "Thales Renato Ochotorena de Freitas et al.",
   "lic": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Dogxim_(cropped).png"
+ },
+ "jackaldog": {
+  "by": "RBTHvideo (cropped)",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Jackal_training_-_RBTHvideo_-_10.png"
+ },
+ "dogote": {
+  "by": "Stanley Young (cropped)",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Clever_Coyote_(1951)_Coyote_dog_mating.jpg"
+ },
+ "redwolfcoyote": {
+  "by": "Laura Clark",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Galveston_wolf_11-09-2022.jpg"
  }
 }
