@@ -96,21 +96,14 @@ thead th, tbody th { color: var(--soft); font-weight: 400 }
 tbody tr { border-top: 1px solid var(--line) }
 td:last-child { padding-right: 0 }
 .apart { color: var(--accent); font-weight: 700 }
-summary { cursor: pointer; padding-block: 10px }
+summary { cursor: pointer }
 
-.tree details, .known details { border-top: 1px solid var(--line) }
-.tree summary, .known summary { padding-block: 14px; font-size: 20px; font-weight: 700 }
-.known details { border-color: #456a5c }
-
-.tree details[open] { padding-bottom: 20px }
 .tree { padding-top: 0 }
 .distance { margin-bottom: 14px; color: var(--soft) }
-.distance:empty { display: none }
 .distance strong { display: block; color: var(--ink) }
 .show-all { margin-bottom: 16px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer }
 .show-all:hover { border-color: var(--soft) }
-.tree details.help { margin-top: 6px; padding: 0; border: 0 }
-.tree .help summary { padding-block: 6px; font-size: 15px; font-weight: 500 }
+.help summary { padding-block: 10px; font-size: 15px; font-weight: 500 }
 /* I nomi delle specie escono a destra del disegno: qui si lascia loro il posto. */
 .tree svg { display: block; width: calc(100% - 180px); height: 520px; overflow: visible }
 .tree path { fill: none; stroke: var(--line); stroke-width: 2 }
@@ -126,7 +119,7 @@ summary { cursor: pointer; padding-block: 10px }
 .tree circle { fill: var(--accent) }
 
 .known { background: var(--band); color: #fff }
-#trees, #known { margin-top: 16px }
+#tree, #known { margin-top: 16px }
 .hybrids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; padding-bottom: 16px }
 .hybrids.with-photo { row-gap: 22px; padding-block: 4px 28px }
 #known h3 { margin-bottom: 8px; font-size: 17px }

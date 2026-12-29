@@ -27,25 +27,24 @@ function hybridsHtml({ hybrids, species }) {
     <div class="hybrids">${links(documented.filter(h => !h.photo))}</div>`;
 }
 
-function fill(container, families, html) {
-  container.innerHTML = families.map(family =>
-    `<details><summary>${family.name}</summary>${html(family)}</details>`).join('');
-  return [...container.children];
-}
-
-export function createSections(families, treeContainer, hybridContainer) {
-  const trees = fill(treeContainer, families, treeHtml);
-  const lists = fill(hybridContainer, families, hybridsHtml);
-  const full = families.map(() => false);
+export function createSections(treeContainer, hybridContainer) {
   let pair;
+  let full;
 
-  // Un albero chiuso non ha larghezza: si disegna solo quando è aperto.
-  function draw(i) {
-    if (!trees[i].open) return;
-    const { tree, species } = families[i];
-    const [a, b] = families[i] === pair.family ? [pair.father, pair.mother] : [];
-    drawTree(trees[i].querySelector('svg'), tree, species, { a, b, full: full[i] });
-    trees[i].querySelector('.show-all').textContent = full[i] ? 'Show fewer species' : `Show all ${speciesIn(tree).length} species`;
+  function draw() {
+    const { family: { tree, species }, father, mother } = pair;
+    drawTree(treeContainer.querySelector('svg'), tree, species, { a: father, b: mother, full });
+    treeContainer.querySelector('.show-all').textContent = full ? 'Show fewer species' : `Show all ${speciesIn(tree).length} species`;
+  }
+
+  function showFamily(family) {
+    full = false;
+    treeContainer.innerHTML = treeHtml(family);
+    hybridContainer.innerHTML = hybridsHtml(family);
+    treeContainer.querySelector('.show-all').onclick = () => {
+      full = !full;
+      draw();
+    };
   }
 
   function markChosen() {
@@ -55,23 +54,13 @@ export function createSections(families, treeContainer, hybridContainer) {
     }
   }
 
-  const drawAll = () => trees.forEach((_, i) => draw(i));
-  trees.forEach((details, i) => {
-    details.ontoggle = () => draw(i);
-    details.querySelector('.show-all').onclick = () => {
-      full[i] = !full[i];
-      draw(i);
-    };
-  });
-  addEventListener('resize', drawAll);
+  addEventListener('resize', draw);
 
   return function show(next) {
-    if (next.family !== pair?.family) {
-      for (const list of [trees, lists]) list.forEach((details, i) => { details.open = families[i] === next.family; });
-    }
+    if (next.family !== pair?.family) showFamily(next.family);
     pair = next;
-    trees.forEach((details, i) => { details.querySelector('.distance').innerHTML = families[i] === pair.family ? pair.distance : ''; });
+    treeContainer.querySelector('.distance').innerHTML = pair.distance;
     markChosen();
-    drawAll();
+    draw();
   };
 }

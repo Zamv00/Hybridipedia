@@ -30,7 +30,7 @@ const EVIDENCE = {
   reports: 'Written reports only',
 };
 
-const showSections = createSections(families, $('trees'), $('known'));
+const showSections = createSections($('tree'), $('known'));
 
 let family = families[0];
 let { species, tree, hybrids, sources, credits } = family;

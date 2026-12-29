@@ -12,7 +12,7 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `js/fertility.js` | perché i maschi, o tutti e due i sessi, sono sterili |
 | `js/estimate.js` | formula della stima in percentuale |
 | `js/compare.js` | tabella di confronto e, senza un ibrido documentato, la stima con la sua barra |
-| `js/sections.js` | albero e ibridi documentati, con una voce apribile per famiglia |
+| `js/sections.js` | albero e ibridi documentati della famiglia scelta |
 | `js/tree.js` | albero evolutivo: disegno, distanza tra due specie e gruppi. I gruppi senza le due specie scelte diventano una riga sola |
 | `data/families.json` | nome, testi e fonti propri di ogni famiglia |
 | `data/<famiglia>/species.json` | nome comune e scientifico, cromosomi, peso e gravidanza (da AnAge, o dalla fonte in `source`), per id. La gravidanza manca se non è nota: la stima la salta |
