@@ -39,5 +39,13 @@
   "messy-margay": { "title": "Domestic and leopard cat, margay and ocelot hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/bengalensis-margay-hybrids.htm" },
   "messy-jungle": { "title": "Domestic and jungle cat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/chaus-hybrids.htm" },
   "messy-sand": { "title": "Domestic and sand cat hybrids", "where": "Messybeast", "url": "http://messybeast.com/small-hybrids/margarita-hybrids.htm" },
-  "messy-wildcat": { "title": "Domestic and wildcat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/libyca-hybrids.htm" }
+  "messy-wildcat": { "title": "Domestic and wildcat hybrids", "where": "Messybeast, with period reports", "url": "http://messybeast.com/small-hybrids/libyca-hybrids.htm" },
+  "lucena": { "title": "Recent increase in species-wide diversity after interspecies introgression in the highly endangered Iberian lynx (abstract)", "where": "M. Lucena-Perez et al., Nature Ecology & Evolution, 2024", "url": "https://doi.org/10.1038/s41559-023-02267-7" },
+  "wiki-oncilla": { "title": "Oncilla", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Oncilla" },
+  "wiki-bay": { "title": "Bay cat, for its weight (middle of the range)", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Bay_cat" },
+  "adw-sunda": { "title": "Neofelis diardi, for weight (middle of the range) and pregnancy of the Sunda clouded leopard", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Neofelis_diardi/" },
+  "adw-kodkod": { "title": "Leopardus guigna, for the pregnancy of the kodkod", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Leopardus_guigna/" },
+  "adw-pampas": { "title": "Leopardus colocolo, for the pregnancy of the pampas cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Leopardus_colocolo/" },
+  "adw-andean": { "title": "Leopardus jacobitus, for the weight of the Andean cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Leopardus_jacobitus/" },
+  "adw-flat": { "title": "Prionailurus planiceps, for weight (middle of the range) and pregnancy of the flat-headed cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Prionailurus_planiceps/" }
 }

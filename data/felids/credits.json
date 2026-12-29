@@ -188,5 +188,80 @@
   "by": "unknown author, from R. I. Pocock, 1907, cropped (the kitten at nine weeks)",
   "lic": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:PZSL1907Page0750.png"
+ },
+ "bay": {
+  "by": "Jim Sanderson",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bay_cat_1_Jim_Sanderson-cropped.jpg"
+ },
+ "asiangolden": {
+  "by": "Marie Hale",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Asian_golden_cat_at_Edinburgh_Zoo.jpg"
+ },
+ "marbled": {
+  "by": "James Eaton",
+  "lic": "CC0",
+  "url": "https://www.inaturalist.org/observations/193034809"
+ },
+ "andean": {
+  "by": "Jim Sanderson",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Andean_cat_1_Jim_Sanderson.jpg"
+ },
+ "pampascat": {
+  "by": "Jairmoreirafotografia",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gato-palheiro1.jpg"
+ },
+ "kodkod": {
+  "by": "Mauro Tammone",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Leopardus_guigna.jpeg"
+ },
+ "rusty": {
+  "by": "Davidvraju",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rusty_spotted_cat_1.jpg"
+ },
+ "flathead": {
+  "by": "Andreas Wilting (cropped)",
+  "lic": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Prionailurus_planiceps_cropped.png"
+ },
+ "manul": {
+  "by": "Abujoy",
+  "lic": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:ManulZooEdinburg.jpg"
+ },
+ "blackfooted": {
+  "by": "Ltshears",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:BlackFootedCat57.jpg"
+ },
+ "eurasianlynx": {
+  "by": "Julia Moning",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/143728649"
+ },
+ "iberianlynx": {
+  "by": "Barry Stewart",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/399109711"
+ },
+ "jaguarundi": {
+  "by": "Vassil",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Puma_yagouaroundi.jpg"
+ },
+ "sunda": {
+  "by": "photosbypaulo.com",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Borneo_clouded_leopard.jpg"
+ },
+ "africangolden": {
+  "by": "D. Mills et al., Ecology and Evolution, 2019 (cropped)",
+  "lic": "CC BY 4.0",
+  "url": "https://doi.org/10.1002/ece3.5391"
  }
 }

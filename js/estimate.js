@@ -11,7 +11,7 @@ export function estimate(a, b, age, { oppositeBorn = false, attemptsFailed = fal
   let percent = START * (1 - age / 20);
   percent *= TWO_CHROMOSOMES_APART ** Math.sqrt(Math.abs(a.chromosomes - b.chromosomes) / 2);
   percent *= ratio(a.kg, b.kg) ** -0.25;
-  percent *= Math.max(0, 2 - ratio(a.pregnancy, b.pregnancy));
+  if (a.pregnancy && b.pregnancy) percent *= Math.max(0, 2 - ratio(a.pregnancy, b.pregnancy));
   if (attemptsFailed) percent *= FAILED_ATTEMPTS;
   return oppositeBorn ? Math.min(START, percent + OPPOSITE_BORN) : percent;
 }

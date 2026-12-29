@@ -19,6 +19,13 @@ function row(name, a, b, verdict) {
   return `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td><td class="${shared ? '' : 'apart'}">${verdict}</td></tr>`;
 }
 
+const days = ({ pregnancy }) => (pregnancy ? `${pregnancy} days` : 'Not known');
+
+function pregnancyRow(a, b) {
+  const known = a.pregnancy && b.pregnancy;
+  return row('Pregnancy', days(a), days(b), known ? closeness(ratio(a.pregnancy, b.pregnancy), 1.08, 1.3) : '');
+}
+
 function tableHtml(a, b, age) {
   return `
       <table>
@@ -26,7 +33,7 @@ function tableHtml(a, b, age) {
         <tbody>
           ${row('Chromosomes', a.chromosomes, b.chromosomes, a.chromosomes === b.chromosomes ? 'Same' : 'Different')}
           ${row('Weight', `${a.kg} kg`, `${b.kg} kg`, closeness(ratio(a.kg, b.kg), 1.5, 4))}
-          ${row('Pregnancy', `${a.pregnancy} days`, `${b.pregnancy} days`, closeness(ratio(a.pregnancy, b.pregnancy), 1.08, 1.3))}
+          ${pregnancyRow(a, b)}
           <tr><th scope="row">Split</th><td colspan="2">${ageText(age)}</td><td class="${age < 7 ? '' : 'apart'}">${age < 7 ? 'Close relatives' : 'Distant'}</td></tr>
         </tbody>
       </table>`;
