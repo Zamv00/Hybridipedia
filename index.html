@@ -20,8 +20,8 @@
   <section class="pick">
     <div>
       <img id="father-photo" alt="">
-      <label for="father">Father</label>
-      <select id="father"></select>
+      <span id="father-label">Father</span>
+      <button id="father" type="button" aria-haspopup="dialog" aria-labelledby="father-label father"></button>
       <i id="father-latin"></i>
     </div>
     <button id="swap" type="button" aria-label="Swap father and mother" title="Swap father and mother">
@@ -29,8 +29,8 @@
     </button>
     <div>
       <img id="mother-photo" alt="">
-      <label for="mother">Mother</label>
-      <select id="mother"></select>
+      <span id="mother-label">Mother</span>
+      <button id="mother" type="button" aria-haspopup="dialog" aria-labelledby="mother-label mother"></button>
       <i id="mother-latin"></i>
     </div>
   </section>
@@ -47,6 +47,16 @@
     <div id="known"></div>
   </section>
 </main>
+
+<dialog id="picker" aria-labelledby="picker-title">
+  <div>
+    <h2 id="picker-title"></h2>
+    <button class="close" type="button">Close</button>
+    <input type="search" placeholder="Search by name" aria-label="Search by name" autocomplete="off">
+    <div class="species"></div>
+    <p class="empty" hidden>No species with this name.</p>
+  </div>
+</dialog>
 
 <footer>
   <div>

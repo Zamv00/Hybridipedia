@@ -35,15 +35,32 @@ header h1 { flex-basis: 100% }
 .pick { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--band); color: #fff; padding-bottom: 20px }
 .pick > div { display: grid; align-content: start }
 .pick img { aspect-ratio: 3 / 2; margin-bottom: 14px }
-.pick label, .pick select, .pick i { margin-inline: max(16px, calc((100vw - 1160px) / 2)) 16px }
-.pick > div:last-child :is(label, select, i) { margin-inline: 16px max(16px, calc((100vw - 1160px) / 2)) }
+.pick span, .pick div button, .pick i { margin-inline: max(16px, calc((100vw - 1160px) / 2)) 16px }
+.pick > div:last-child :is(span, button, i) { margin-inline: 16px max(16px, calc((100vw - 1160px) / 2)) }
 .pick i { color: #c4d6cc }
-.pick select { height: 48px; background: #12382c; color: #fff; border: 0; border-bottom: 2px solid #fff; padding: 0; font: 700 clamp(16px, 2.6vw, 26px) 'Schibsted Grotesk', system-ui, sans-serif; cursor: pointer }
+.pick div button { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; background: none; color: #fff; border: 0; border-bottom: 2px solid #fff; padding: 0; font: 700 clamp(16px, 2.6vw, 26px)/1.1 'Schibsted Grotesk', system-ui, sans-serif; text-align: left; cursor: pointer }
+.pick div button::after { content: ''; flex: none; width: 8px; height: 8px; margin: -5px 4px 0 0; border: solid; border-width: 0 2px 2px 0; rotate: 45deg }
 #swap { position: absolute; left: 50%; top: calc((100vw - 4px) / 6); translate: -50% -50%; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--band); color: #c4d6cc; cursor: pointer; transition: scale .15s }
 @media (hover: hover) {
   #swap:hover { scale: 1.1 }
   #families a:hover { scale: 1.07; border-color: #c4d6cc }
 }
+
+#picker { width: min(1000px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink) }
+#picker::backdrop { background: #000a }
+#picker > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 24px; padding: 24px clamp(16px, 3vw, 32px) }
+:where(#picker) :is(button, input) { font: inherit; color: inherit; background: none; border: 0 }
+:where(#picker) button { cursor: pointer }
+#picker .close { padding: 6px 0; text-decoration: underline }
+#picker input { grid-column: 1 / -1; width: 100%; height: 44px; padding: 0; border-bottom: 2px solid var(--ink); border-radius: 0 }
+.species { grid-column: 1 / -1; columns: 4 190px; column-gap: 24px }
+.species section { break-inside: avoid; padding-bottom: 14px }
+.species h3 { color: var(--soft); font-size: 15px; font-weight: 400 }
+.species button { display: block; width: 100%; padding: 3px 0; text-align: left }
+.species button[hidden] { display: none }
+.species button:hover { text-decoration: underline }
+.species button[aria-current] { color: var(--accent); font-weight: 700 }
+.species button:disabled { color: var(--soft); opacity: .6; text-decoration: none; cursor: default }
 
 .result { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 28px clamp(24px, 4vw, 56px) }
 .result figure ~ .compare { grid-column: 1 / -1 }
@@ -110,6 +127,9 @@ a { color: inherit }
 
 @media (max-width: 620px) {
   #swap { top: calc((100vw - 4px) / 3 - 22px); width: 44px; height: 44px }
+  #picker { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0 }
+  .species { columns: 2; column-gap: 16px }
+  .species button { padding-block: 8px; line-height: 1.2 }
   table { font-size: 15px }
   .tree svg { width: calc(100% - 150px) }
   .tree text { font-size: 13px }

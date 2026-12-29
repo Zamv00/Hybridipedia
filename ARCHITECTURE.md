@@ -8,6 +8,7 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `style.css` | tutti gli stili, colori in cima |
 | `logo.svg`, `icon.svg` | logo della testata, senza sfondo, e la stessa figura con lo sfondo per la scheda del browser |
 | `js/app.js` | scelta delle specie, risposta, elenco, fonti e foto |
+| `js/picker.js` | pannello per scegliere una specie: gruppi presi dall'albero e ricerca |
 | `js/fertility.js` | perché i maschi, o tutti e due i sessi, sono sterili |
 | `js/estimate.js` | formula della stima in percentuale |
 | `js/compare.js` | tabella di confronto e, senza un ibrido documentato, la stima con la sua barra |

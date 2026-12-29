@@ -1,5 +1,6 @@
 import { animateBar, compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
+import { createPicker } from './picker.js';
 import { createSections } from './sections.js';
 import { ageText, splitAge } from './tree.js';
 
@@ -117,19 +118,18 @@ function showSources(result) {
     .map(id => photoCredit(id, result)).join('');
 }
 
-function showParent(role, id, other) {
-  $(role).value = id;
+function showParent(role, id) {
+  $(role).textContent = title(id);
   $(`${role}-photo`).src = `img/${id}.jpg`;
   $(`${role}-photo`).alt = title(id);
   $(`${role}-latin`).textContent = species[id].latin;
-  for (const option of $(role).options) option.disabled = option.value === other;
 }
 
 function render() {
   const age = splitAge(tree, father, mother);
   const result = findResult(age);
-  showParent('father', father, mother);
-  showParent('mother', mother, father);
+  showParent('father', father);
+  showParent('mother', mother);
   $('result').innerHTML = resultHtml(result);
   animateBar($('result'));
   showSources(result);
@@ -142,7 +142,6 @@ function showFamily(next) {
   ({ species, tree, hybrids, sources, credits } = family);
   document.title = `${family.name} - Hybridipedia`;
   $('title').textContent = family.title;
-  $('father').innerHTML = $('mother').innerHTML = Object.keys(species).map(id => `<option value="${id}">${title(id)}</option>`).join('');
   [...$('families').children].forEach((a, i) => a.setAttribute('aria-current', families[i] === family));
 }
 
@@ -156,7 +155,9 @@ function readHash() {
   render();
 }
 
-$('father').onchange = $('mother').onchange = () => { location.hash = `${$('father').value}-${$('mother').value}`; };
+const openPicker = createPicker($('picker'));
+$('father').onclick = () => openPicker({ role: 'father', family, chosen: father, other: mother, then: id => { location.hash = `${id}-${mother}`; } });
+$('mother').onclick = () => openPicker({ role: 'mother', family, chosen: mother, other: father, then: id => { location.hash = `${father}-${id}`; } });
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 
 if (families.length > 1) {
