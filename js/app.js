@@ -23,6 +23,12 @@ const ANSWERS = {
   improbable: 'Improbable',
 };
 
+const EVIDENCE = {
+  genetics: 'Confirmed by genetic tests',
+  photo: 'Photos or a preserved specimen',
+  reports: 'Written reports only',
+};
+
 const showSections = createSections(families, $('trees'), $('known'));
 
 let family = families[0];
@@ -82,6 +88,7 @@ function resultHtml(result) {
       <dt>Male offspring</dt><dd>${result.males}</dd>
       <dt>Female offspring</dt><dd>${result.females}</dd>
       <dt>Record</dt><dd>${result.record}</dd>
+      <dt>How we know</dt><dd>${EVIDENCE[result.evidence]}</dd>
     </dl>
     ${result.why ? `<h3>${result.why.title}</h3><p>${result.why.text}</p>` : ''}` : '';
   return `
