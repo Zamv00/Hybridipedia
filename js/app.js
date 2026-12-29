@@ -135,8 +135,7 @@ function showFamily(next) {
   document.title = `${family.name} - Hybridipedia`;
   $('title').textContent = family.title;
   $('father').innerHTML = $('mother').innerHTML = Object.keys(species).map(id => `<option value="${id}">${title(id)}</option>`).join('');
-  $('families').innerHTML = families.length > 1 ? families.map(f =>
-    `<a href="#${f.start.join('-')}"${f === family ? ' aria-current="true"' : ''}>${f.name}</a>`).join('') : '';
+  [...$('families').children].forEach((a, i) => a.setAttribute('aria-current', families[i] === family));
 }
 
 function readHash() {
@@ -152,6 +151,9 @@ function readHash() {
 $('father').onchange = $('mother').onchange = () => { location.hash = `${$('father').value}-${$('mother').value}`; };
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 
+if (families.length > 1) {
+  $('families').innerHTML = families.map(f => `<a href="#${f.start.join('-')}">${f.name}</a>`).join('');
+}
 addEventListener('hashchange', readHash);
 showFamily(family);
 readHash();
