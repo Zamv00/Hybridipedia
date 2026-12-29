@@ -24,8 +24,10 @@ small, i { color: var(--soft); font-size: 15px }
 header, .result, .tree, .known, footer { padding: clamp(24px, 4vw, 52px) max(16px, calc((100% - 1160px) / 2)) }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--band); color: #fff; padding-block: 18px 22px }
 header h1 { flex-basis: 100% }
-.logo { font-size: 28px; font-weight: 700; line-height: 1.1; text-decoration: none }
+.logo { display: flex; align-items: center; font-size: 28px; font-weight: 700; line-height: 1.1; text-decoration: none }
 .logo span { color: #c4d6cc }
+/* Lo sfondo del logo è uguale alla fascia: il margine negativo allinea la H al titolo. */
+.logo img { width: 48px; margin: 0 4px 0 -7px }
 #families:empty { display: none }
 #families { display: flex; gap: 12px }
 #families a { padding: 10px 24px; border: 2px solid #456a5c; border-radius: 10px; color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; transition: scale .15s, border-color .15s }
