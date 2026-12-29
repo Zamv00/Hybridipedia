@@ -44,23 +44,29 @@ header h1 { flex-basis: 100% }
 @media (hover: hover) {
   #swap:hover { scale: 1.1 }
   #families a:hover { scale: 1.07; border-color: #c4d6cc }
+  .close:hover { border-color: #c4d6cc }
+  .species button:enabled:hover { background: color-mix(in srgb, var(--ink) 12%, transparent) }
 }
 
-#picker { width: min(1000px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink) }
+#picker { width: min(1100px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 0; scroll-padding-top: 150px; border: 0; border-radius: 14px; background: var(--bg); color: var(--ink) }
 #picker::backdrop { background: #000a }
-#picker > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px 24px; padding: 24px clamp(16px, 3vw, 32px) }
 :where(#picker) :is(button, input) { font: inherit; color: inherit; background: none; border: 0 }
 :where(#picker) button { cursor: pointer }
-#picker .close { padding: 6px 0; text-decoration: underline }
-#picker input { grid-column: 1 / -1; width: 100%; height: 44px; padding: 0; border-bottom: 2px solid var(--ink); border-radius: 0 }
-.species { grid-column: 1 / -1; columns: 4 190px; column-gap: 24px }
-.species section { break-inside: avoid; padding-bottom: 14px }
-.species h3 { color: var(--soft); font-size: 15px; font-weight: 400 }
-.species button { display: block; width: 100%; padding: 3px 0; text-align: left }
+.top { position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 18px clamp(16px, 3vw, 32px) 20px; background: var(--band); color: #fff }
+.close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid #456a5c; border-radius: 50% }
+.top input { grid-column: 1 / -1; width: 100%; height: 48px; padding: 0 16px; border: 2px solid #456a5c; border-radius: 10px; color-scheme: dark }
+.top input::placeholder { color: #c4d6cc; opacity: 1 }
+.top input:focus { border-color: #ff9a4d; outline: none }
+.top .close:focus-visible { outline-color: #ff9a4d }
+.species { columns: 4 200px; column-gap: 32px; padding: 20px clamp(16px, 3vw, 32px) 4px }
+.species section { break-inside: avoid; padding-bottom: 18px }
+.species h3 { margin-bottom: 4px; padding-bottom: 5px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 15px }
+.species button { display: block; width: calc(100% + 16px); margin-inline: -8px; padding: 5px 8px; border-radius: 6px; line-height: 1.2; text-align: left }
 .species button[hidden] { display: none }
-.species button:hover { text-decoration: underline }
+.species button:focus-visible { outline-offset: -3px }
 .species button[aria-current] { color: var(--accent); font-weight: 700 }
-.species button:disabled { color: var(--soft); opacity: .6; text-decoration: none; cursor: default }
+.species button:disabled { color: var(--soft); opacity: .6; cursor: default }
+.empty { padding: 0 clamp(16px, 3vw, 32px) 24px }
 
 .result { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 28px clamp(24px, 4vw, 56px) }
 .result figure ~ .compare { grid-column: 1 / -1 }
@@ -128,8 +134,8 @@ a { color: inherit }
 @media (max-width: 620px) {
   #swap { top: calc((100vw - 4px) / 3 - 22px); width: 44px; height: 44px }
   #picker { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0 }
-  .species { columns: 2; column-gap: 16px }
-  .species button { padding-block: 8px; line-height: 1.2 }
+  .species { columns: 2; column-gap: 20px }
+  .species button { padding-block: 9px }
   table { font-size: 15px }
   .tree svg { width: calc(100% - 150px) }
   .tree text { font-size: 13px }
