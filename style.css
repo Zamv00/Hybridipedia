@@ -78,7 +78,8 @@ summary { cursor: pointer; padding-block: 10px }
 .tree { padding-top: 0 }
 .tree p { margin-block: 0 20px }
 .tree p:empty { display: none }
-.tree svg { display: block; width: 100%; height: 520px; overflow: visible }
+/* I nomi delle specie escono a destra del disegno: qui si lascia loro il posto. */
+.tree svg { display: block; width: calc(100% - 180px); height: 520px; overflow: visible }
 .tree path { fill: none; stroke: var(--line); stroke-width: 2 }
 .tree path.guide { stroke-width: 1; stroke-dasharray: 2 5 }
 .tree path.on { stroke: var(--accent); stroke-width: 4 }
@@ -102,13 +103,21 @@ footer li { margin-bottom: 8px; color: var(--soft) }
 footer a { color: var(--ink) }
 a { color: inherit }
 
+@media (max-width: 900px) {
+  .result > div:first-child, .result > .compare { grid-column: 1 / -1 }
+}
+
 @media (max-width: 620px) {
   #swap { top: calc((100vw - 4px) / 3 - 22px); width: 44px; height: 44px }
   table { font-size: 15px }
+  .tree svg { width: calc(100% - 150px) }
   .tree text { font-size: 13px }
   .tree text.group { font-size: 11px }
   .result, footer { grid-template-columns: 1fr }
   .hybrids { grid-template-columns: 1fr 1fr }
 }
+
+/* Qui i nomi dei gruppi non ci stanno. */
+@media (max-width: 359px) { .tree text.group { display: none } }
 
 @media (prefers-reduced-motion: reduce) { #swap, #families a, .bar span { transition: none; scale: none !important } }
