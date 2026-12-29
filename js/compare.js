@@ -57,7 +57,7 @@ export function estimateHtml(a, b, age, { label, bar }, family) {
       ${tableHtml(a, b, age)}
       <details>
         <summary>How we get the number</summary>
-        <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. We skip what is not known. A failed attempt, or a source that believes the cross impossible, halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. ${family.estimateLimits}</p>
+        <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. If the chromosomes are not known we assume that they differ, more so after a long time apart. We skip a missing weight or pregnancy. A failed attempt, or a source that believes the cross impossible, halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. ${family.estimateLimits}</p>
       </details>
     </div>`;
 }
