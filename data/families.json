@@ -2,16 +2,137 @@
   "felids": {
     "name": "Felids",
     "title": "Can these two felids have a hybrid?",
-    "start": ["lion", "tiger"],
+    "start": [
+      "lion",
+      "tiger"
+    ],
     "young": "cub",
     "distantPairs": "A few distant felids have still managed it.",
-    "noRecordSources": ["wiki-felid"],
-    "comparisonSources": ["anage", "wiki-leopardus", "karyotypes"],
+    "noRecordSources": [
+      "wiki-felid"
+    ],
+    "comparisonSources": [
+      "anage",
+      "wiki-leopardus",
+      "karyotypes"
+    ],
     "estimateLimits": "The formula gives most documented hybrids a higher number than other pairs, but not all: ocelot and puma get only 15%, and their cubs were born.",
     "sterileMales": {
       "text": "A study of two hybrid cat breeds found that in the testes of sterile males the genes on the X chromosome were too active.",
-      "sources": ["haldane", "davis"]
+      "sources": [
+        "haldane",
+        "davis"
+      ]
     },
     "treeNote": "Tree after <a href=\"https://doi.org/10.1101/gr.186668.114\">Li et al. 2016</a>, average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years. Where three branches start together, their order is uncertain. The domestic cat is placed where it was tamed from the <a href=\"https://en.wikipedia.org/wiki/African_wildcat\">African wildcat</a>, about 10,000 years ago. The faded names are the groups that descend from each common ancestor, not the ancestors themselves (Li et al. 2016, and <a href=\"https://en.wikipedia.org/wiki/Felidae\">Felidae</a>, <a href=\"https://en.wikipedia.org/wiki/Serval\">Serval</a> and <a href=\"https://en.wikipedia.org/wiki/Cheetah\">Cheetah</a> on Wikipedia)."
+  },
+  "canids": {
+    "name": "Canids",
+    "title": "Can these two canids have a hybrid?",
+    "start": [
+      "wolf",
+      "coyote"
+    ],
+    "young": "pup",
+    "distantPairs": "One distant pair has still managed it: a dog and a pampas fox.",
+    "noRecordSources": [
+      "wiki-canid"
+    ],
+    "comparisonSources": [
+      "anage",
+      "karyotypes",
+      "wiki-canid"
+    ],
+    "estimateLimits": "The formula gives most documented hybrids a higher number than other pairs, but not all: dog and pampas fox get only 20%, and their pup was born.",
+    "pairNotes": [
+      {
+        "groups": [
+          [
+            "redwolf"
+          ],
+          [
+            "wolf",
+            "dog"
+          ]
+        ],
+        "text": "We have found no record of a recent cross. But red wolves carry some gray wolf genes, and some studies see the red wolf itself as a hybrid of gray wolf and coyote. Scientists still disagree.",
+        "sources": [
+          "wiki-redwolf"
+        ]
+      },
+      {
+        "groups": [
+          [
+            "blackbacked"
+          ],
+          [
+            "sidestriped"
+          ]
+        ],
+        "text": "In theory these two jackals could have fertile young. But a study of the black-backed jackal's DNA found no trace of the other species.",
+        "sources": [
+          "wiki-canid"
+        ]
+      },
+      {
+        "groups": [
+          [
+            "wolf",
+            "dog",
+            "coyote",
+            "redwolf",
+            "africanwolf",
+            "goldenjackal",
+            "ethiopianwolf"
+          ],
+          [
+            "dhole"
+          ],
+          [
+            "wilddog"
+          ],
+          [
+            "blackbacked",
+            "sidestriped"
+          ]
+        ],
+        "text": "We have found no record of this cross. The two have the same number of chromosomes, but according to Wikipedia they are believed unable to breed with each other.",
+        "sources": [
+          "wiki-canid"
+        ],
+        "believedImpossible": true
+      },
+      {
+        "groups": [
+          [
+            "redfox",
+            "arcticfox",
+            "kitfox",
+            "swiftfox",
+            "fennec",
+            "raccoondog"
+          ],
+          [
+            "wolf",
+            "dog",
+            "coyote",
+            "redwolf",
+            "africanwolf",
+            "goldenjackal",
+            "ethiopianwolf",
+            "dhole",
+            "wilddog",
+            "blackbacked",
+            "sidestriped"
+          ]
+        ],
+        "text": "We have found no record of this cross. Foxes and raccoon dogs split from the wolf lineage long ago and have fewer chromosomes: according to Wikipedia they cannot hybridize with it.",
+        "sources": [
+          "wiki-canid"
+        ],
+        "believedImpossible": true
+      }
+    ],
+    "treeNote": "Dates for the wolf-like canids from <a href=\"https://en.wikipedia.org/wiki/Coyote\">Coyote</a> on Wikipedia, the others are average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years. Where three branches start together, their order is uncertain. The dog is placed where its ancestors left the <a href=\"https://en.wikipedia.org/wiki/Dog\">wolf</a>, 27,000 to 40,000 years ago. The red wolf is placed next to the coyote, but its origin is debated. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
   }
 }

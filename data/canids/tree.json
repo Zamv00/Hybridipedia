@@ -1,0 +1,28 @@
+{ "age": 13.9, "group": "Living canids", "children": [
+  { "age": 12.7, "children": [
+    { "age": 7.6, "group": "Canini", "children": [
+      { "age": 3.5, "group": "Wolf-like canids", "children": [
+        { "age": 3.0, "children": [
+          { "age": 2.5, "children": [
+            { "age": 2.0, "group": "Canis", "genus": true, "children": [
+              { "age": 0.96, "children": [
+                { "age": 0.6, "children": [
+                  { "age": 0.38, "children": [
+                    { "age": 0.03, "children": ["wolf", "dog"] },
+                    { "age": 0.1, "children": ["coyote", "redwolf"] } ] },
+                  "africanwolf" ] },
+                "goldenjackal" ] },
+              "ethiopianwolf" ] },
+            "dhole" ] },
+          "wilddog" ] },
+        { "age": 2.6, "group": "Lupulella", "genus": true, "children": ["blackbacked", "sidestriped"] } ] },
+      { "age": 7.1, "group": "Cerdocyonina", "children": [
+        { "age": 2.0, "children": ["pampasfox", "crabeating"] },
+        { "age": 4.9, "children": ["maned", "bushdog"] } ] } ] },
+    { "age": 5.7, "group": "Vulpes", "genus": true, "children": [
+      { "age": 4.6, "children": [
+        "redfox",
+        { "age": 3.0, "children": ["arcticfox", "kitfox", "swiftfox"] } ] },
+      "fennec" ] },
+    "raccoondog" ] },
+  "grayfox" ] }
