@@ -26,5 +26,15 @@
   "bugno": { "title": "Severe asynapsis in spermatocytes of interspecific hybrids of the silver fox and the blue fox (abstract)", "where": "M. Bugno-Poniewierska et al., Theriogenology, 2021", "url": "https://doi.org/10.1016/j.theriogenology.2020.12.019" },
   "wiki-kitfox": { "title": "Kit fox", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Kit_fox" },
   "texas": { "title": "Kit fox, from The Mammals of Texas", "where": "Texas Tech University", "url": "https://www.depts.ttu.edu/nsrl/mammals-of-texas-online-edition/Accounts_Carnivora/Vulpes_macrotis.php" },
-  "wiki-dhole": { "title": "Dhole", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dhole" }
+  "wiki-dhole": { "title": "Dhole", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dhole" },
+  "wiki-count": { "title": "List of organisms by chromosome count, for the Bengal fox and the bat-eared fox", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count" },
+  "wiki-sechuran": { "title": "Sechuran fox, for the number of chromosomes", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sechuran_fox" },
+  "wiki-ruppell": { "title": "Rüppell's fox, for the number of chromosomes", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/R%C3%BCppell%27s_fox" },
+  "wiki-japanese": { "title": "Japanese raccoon dog, for its pregnancy", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Japanese_raccoon_dog" },
+  "corsac-cells": { "title": "Establishment and biological characteristics of fibroblast cell lines obtained from wild corsac fox, for the number of chromosomes", "where": "In Vitro Cellular & Developmental Biology, 2020", "url": "https://doi.org/10.1007/s11626-020-00527-5" },
+  "adw-darwins": { "title": "Lycalopex fulvipes, for the weight of Darwin's fox", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Lycalopex_fulvipes/" },
+  "adw-tibetan": { "title": "Vulpes ferrilata, for weight and pregnancy of the Tibetan fox (middle of the range)", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Vulpes_ferrilata/" },
+  "garcez": { "title": "Phylogeographic analyses of an endemic Neotropical fox (Lycalopex vetulus) reveal evidence of hybridization with a different canid species (abstract)", "where": "F. Garcez et al., Journal of Heredity, 2024", "url": "https://doi.org/10.1093/jhered/esae012" },
+  "rocha": { "title": "Multiple introgression events from ghost Rüppell's fox mitochondrial lineages into red fox", "where": "R. Rocha et al., Scientific Reports, 2026", "url": "https://doi.org/10.1038/s41598-026-45528-8" },
+  "wiki-darwins": { "title": "Darwin's fox", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Darwin%27s_fox" }
 }

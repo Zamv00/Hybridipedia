@@ -20,5 +20,21 @@
   "swiftfox": { "name": "swift fox", "latin": "Vulpes velox", "chromosomes": 50, "kg": 2.4, "pregnancy": 55 },
   "fennec": { "name": "fennec fox", "latin": "Vulpes zerda", "chromosomes": 64, "kg": 1.3, "pregnancy": 51 },
   "raccoondog": { "name": "raccoon dog", "latin": "Nyctereutes procyonoides", "chromosomes": 54, "kg": 6.5, "pregnancy": 61 },
-  "grayfox": { "name": "gray fox", "latin": "Urocyon cinereoargenteus", "chromosomes": 66, "kg": 4.8, "pregnancy": 57 }
+  "grayfox": { "name": "gray fox", "latin": "Urocyon cinereoargenteus", "chromosomes": 66, "kg": 4.8, "pregnancy": 57 },
+  "shorteared": { "name": "short-eared dog", "latin": "Atelocynus microtis", "chromosomes": 74, "kg": 9.5 },
+  "culpeo": { "name": "culpeo", "latin": "Lycalopex culpaeus", "chromosomes": 74, "kg": 13, "pregnancy": 61 },
+  "darwins": { "name": "Darwin's fox", "latin": "Lycalopex fulvipes", "kg": 2.7, "source": "adw-darwins" },
+  "hoary": { "name": "hoary fox", "latin": "Lycalopex vetulus", "chromosomes": 74, "kg": 5.4, "pregnancy": 56 },
+  "sechuran": { "name": "Sechuran fox", "latin": "Lycalopex sechurae", "chromosomes": 74, "kg": 4, "source": "wiki-sechuran" },
+  "southgray": { "name": "South American gray fox", "latin": "Lycalopex griseus", "chromosomes": 74, "kg": 4, "pregnancy": 56 },
+  "bengalfox": { "name": "Bengal fox", "latin": "Vulpes bengalensis", "chromosomes": 60, "kg": 2.4, "pregnancy": 50, "source": "wiki-count" },
+  "blanfords": { "name": "Blanford's fox", "latin": "Vulpes cana", "kg": 1, "pregnancy": 55 },
+  "capefox": { "name": "Cape fox", "latin": "Vulpes chama", "kg": 4, "pregnancy": 51 },
+  "corsac": { "name": "corsac fox", "latin": "Vulpes corsac", "chromosomes": 36, "kg": 2.7, "pregnancy": 53, "source": "corsac-cells" },
+  "palefox": { "name": "pale fox", "latin": "Vulpes pallida", "kg": 2.8, "pregnancy": 52 },
+  "ruppells": { "name": "Rüppell's fox", "latin": "Vulpes rueppellii", "chromosomes": 40, "kg": 3.2, "pregnancy": 53, "source": "wiki-ruppell" },
+  "tibetanfox": { "name": "Tibetan fox", "latin": "Vulpes ferrilata", "chromosomes": 36, "kg": 3.5, "pregnancy": 55, "source": "adw-tibetan" },
+  "japaneseraccoondog": { "name": "Japanese raccoon dog", "latin": "Nyctereutes viverrinus", "chromosomes": 38, "pregnancy": 63, "source": "wiki-japanese" },
+  "islandfox": { "name": "island fox", "latin": "Urocyon littoralis", "chromosomes": 66, "kg": 1.9, "pregnancy": 52 },
+  "bateared": { "name": "bat-eared fox", "latin": "Otocyon megalotis", "chromosomes": 72, "kg": 4.2, "pregnancy": 68, "source": "wiki-count" }
 }

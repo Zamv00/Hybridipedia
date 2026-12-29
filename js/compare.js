@@ -17,15 +17,14 @@ function closeness(value, similarUpTo, farFrom) {
 }
 
 function row(name, a, b, verdict) {
-  const shared = verdict === 'Same' || verdict === 'Similar';
+  const shared = ['Same', 'Similar', ''].includes(verdict);
   return `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td><td class="${shared ? '' : 'apart'}">${verdict}</td></tr>`;
 }
 
-const days = ({ pregnancy }) => (pregnancy ? `${pregnancy} days` : 'Not known');
-
-function pregnancyRow(a, b) {
-  const known = a.pregnancy && b.pregnancy;
-  return row('Pregnancy', days(a), days(b), known ? closeness(ratio(a.pregnancy, b.pregnancy), 1.08, 1.3) : '');
+// Per alcune specie rare un dato può mancare.
+function factRow(name, a, b, unit, judge) {
+  const text = value => (value ? `${value}${unit}` : 'Not known');
+  return row(name, text(a), text(b), a && b ? judge(a, b) : '');
 }
 
 function tableHtml(a, b, age) {
@@ -33,9 +32,9 @@ function tableHtml(a, b, age) {
       <table>
         <thead><tr><td></td><th scope="col">Father</th><th scope="col">Mother</th><td></td></tr></thead>
         <tbody>
-          ${row('Chromosomes', a.chromosomes, b.chromosomes, a.chromosomes === b.chromosomes ? 'Same' : 'Different')}
-          ${row('Weight', `${a.kg} kg`, `${b.kg} kg`, closeness(ratio(a.kg, b.kg), 1.5, 4))}
-          ${pregnancyRow(a, b)}
+          ${factRow('Chromosomes', a.chromosomes, b.chromosomes, '', (x, y) => (x === y ? 'Same' : 'Different'))}
+          ${factRow('Weight', a.kg, b.kg, ' kg', (x, y) => closeness(ratio(x, y), 1.5, 4))}
+          ${factRow('Pregnancy', a.pregnancy, b.pregnancy, ' days', (x, y) => closeness(ratio(x, y), 1.08, 1.3))}
           <tr><th scope="row">Split</th><td colspan="2">${ageText(age)}</td><td class="${age < 7 ? '' : 'apart'}">${age < 7 ? 'Close relatives' : 'Distant'}</td></tr>
         </tbody>
       </table>`;
@@ -58,7 +57,7 @@ export function estimateHtml(a, b, age, { label, bar }, family) {
       ${tableHtml(a, b, age)}
       <details>
         <summary>How we get the number</summary>
-        <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. A failed attempt, or a source that believes the cross impossible, halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. ${family.estimateLimits}</p>
+        <p>We start from 90% and lower it for each difference: time since the split, number of chromosomes, weight, length of pregnancy. We skip what is not known. A failed attempt, or a source that believes the cross impossible, halves it, a hybrid born with the parents swapped adds 20 points. The weights are our choice. ${family.estimateLimits}</p>
       </details>
     </div>`;
 }

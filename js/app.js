@@ -70,7 +70,7 @@ function unrecorded(opposite, note, plausible) {
 function findResult(age) {
   const known = findHybrid();
   const parents = [species[father], species[mother], age];
-  const comparisonSources = [...family.comparisonSources, species[father].source, species[mother].source].filter(Boolean);
+  const comparisonSources = [...family.comparisonSources, species[father].source, species[mother].source].flat().filter(Boolean);
   if (known?.answer === 'documented') {
     const why = sterility(known, family);
     return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? [])], comparisonSources };

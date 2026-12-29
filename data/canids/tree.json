@@ -17,12 +17,23 @@
           "wilddog" ] },
         { "age": 2.6, "group": "Lupulella", "genus": true, "children": ["blackbacked", "sidestriped"] } ] },
       { "age": 7.1, "group": "Cerdocyonina", "children": [
-        { "age": 2.0, "children": ["pampasfox", "crabeating"] },
+        { "age": 2.1, "children": [
+          { "age": 1.7, "children": [
+            { "age": 1.3, "children": [ "pampasfox", { "age": 1.1, "children": ["culpeo", "southgray"] } ] },
+            { "age": 0.9, "children": ["hoary", "darwins"] } ] },
+          "sechuran",
+          "crabeating",
+          "shorteared" ] },
         { "age": 4.9, "children": ["maned", "bushdog"] } ] } ] },
-    { "age": 5.7, "group": "Vulpes", "genus": true, "children": [
-      { "age": 4.6, "children": [
-        "redfox",
-        { "age": 3.0, "children": ["arcticfox", "kitfox", "swiftfox"] } ] },
-      "fennec" ] },
-    "raccoondog" ] },
-  "grayfox" ] }
+    { "age": 8.0, "group": "Vulpes", "genus": true, "children": [
+      { "age": 5.7, "children": [
+        { "age": 4.6, "children": [
+          { "age": 3.3, "children": [
+            { "age": 1.9, "children": ["redfox", "ruppells"] },
+            { "age": 1.5, "children": ["corsac", "tibetanfox", "bengalfox"] } ] },
+          { "age": 3.0, "children": ["arcticfox", "kitfox", "swiftfox"] } ] },
+        { "age": 3.1, "children": ["fennec", "blanfords"] } ] },
+      { "age": 3.7, "children": ["capefox", "palefox"] } ] },
+    { "age": 0.6, "group": "Nyctereutes", "genus": true, "children": ["raccoondog", "japaneseraccoondog"] },
+    "bateared" ] },
+  { "age": 1.2, "group": "Urocyon", "genus": true, "children": ["grayfox", "islandfox"] } ] }

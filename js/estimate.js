@@ -9,8 +9,8 @@ export const ratio = (a, b) => Math.max(a, b) / Math.min(a, b);
 
 export function estimate(a, b, age, { oppositeBorn = false, attemptsFailed = false } = {}) {
   let percent = START * (1 - age / 20);
-  percent *= TWO_CHROMOSOMES_APART ** Math.sqrt(Math.abs(a.chromosomes - b.chromosomes) / 2);
-  percent *= ratio(a.kg, b.kg) ** -0.25;
+  if (a.chromosomes && b.chromosomes) percent *= TWO_CHROMOSOMES_APART ** Math.sqrt(Math.abs(a.chromosomes - b.chromosomes) / 2);
+  if (a.kg && b.kg) percent *= ratio(a.kg, b.kg) ** -0.25;
   if (a.pregnancy && b.pregnancy) percent *= Math.max(0, 2 - ratio(a.pregnancy, b.pregnancy));
   if (attemptsFailed) percent *= FAILED_ATTEMPTS;
   return oppositeBorn ? Math.min(START, percent + OPPOSITE_BORN) : percent;

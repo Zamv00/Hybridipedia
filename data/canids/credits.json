@@ -143,5 +143,85 @@
   "by": "Laura Clark",
   "lic": "CC BY 4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Galveston_wolf_11-09-2022.jpg"
+ },
+ "shorteared": {
+  "by": "Whaldener Endo (cropped)",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Atelocynus_microtis_208796970.jpg"
+ },
+ "culpeo": {
+  "by": "Jan Ebr and Ivana Ebrová",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/69728642"
+ },
+ "darwins": {
+  "by": "Frank Dietze",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/40927118"
+ },
+ "hoary": {
+  "by": "Mario Barroso",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/55551331"
+ },
+ "sechuran": {
+  "by": "thibaudaronson",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lycalopex_sechurae_in_Peru_2_(cropped).jpg"
+ },
+ "southgray": {
+  "by": "Antony King Photography",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:South_american_grey_fox_(cropped).jpg"
+ },
+ "japaneseraccoondog": {
+  "by": "Hawk T.",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/390488307"
+ },
+ "bateared": {
+  "by": "Dave Brown",
+  "lic": "CC0",
+  "url": "https://www.inaturalist.org/observations/49228838"
+ },
+ "bengalfox": {
+  "by": "Fábio Olmos",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/150500359"
+ },
+ "blanfords": {
+  "by": "Eyal Bartov",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blandford%27s_fox_1.jpg"
+ },
+ "capefox": {
+  "by": "Warren Garst",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cape_fox_standing_on_hill_-_DPLA_-_306257e0182269867668f014420778a1.jpg"
+ },
+ "corsac": {
+  "by": "Kudaibergen Amirekul",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://www.inaturalist.org/observations/122018427"
+ },
+ "palefox": {
+  "by": "Marie-Lan Taÿ Pamart (a mounted specimen in a museum)",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vulpes_pallida_D%C3%A9serts_MNHN.jpg"
+ },
+ "ruppells": {
+  "by": "Sheelagh Halsey (cropped)",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/32779420"
+ },
+ "tibetanfox": {
+  "by": "Fstoger",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20260309_4502_Wild_Yak_Valley_Renard_du_Tibet_01_(cropped).jpg"
+ },
+ "islandfox": {
+  "by": "cricketsblog",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Island_fox_-_53427383708.jpg"
  }
 }

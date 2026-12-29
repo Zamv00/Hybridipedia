@@ -111,7 +111,16 @@
             "kitfox",
             "swiftfox",
             "fennec",
-            "raccoondog"
+            "bengalfox",
+            "blanfords",
+            "capefox",
+            "corsac",
+            "palefox",
+            "ruppells",
+            "tibetanfox",
+            "bateared",
+            "raccoondog",
+            "japaneseraccoondog"
           ],
           [
             "wolf",
@@ -132,9 +141,42 @@
           "wiki-canid"
         ],
         "believedImpossible": true
+      },
+      {
+        "groups": [
+          [
+            "raccoondog"
+          ],
+          [
+            "japaneseraccoondog"
+          ]
+        ],
+        "text": "We have found no record of this cross. Until recently the two were seen as one species. According to Wikipedia nobody knows if they can have fertile young: the mainland raccoon dog has 54 chromosomes, the Japanese one 38.",
+        "sources": [
+          "wiki-japanese",
+          "karyotypes"
+        ]
+      },
+      {
+        "groups": [
+          [
+            "darwins"
+          ],
+          [
+            "pampasfox",
+            "culpeo",
+            "southgray",
+            "sechuran",
+            "hoary"
+          ]
+        ],
+        "text": "We have found no record of this cross. Darwin's fox lives only in forests, and according to Wikipedia it does not breed with its close relatives.",
+        "sources": [
+          "wiki-darwins"
+        ]
       }
     ],
     "treeNote": "Dates for the wolf-like canids from <a href=\"https://en.wikipedia.org/wiki/Coyote\">Coyote</a> on Wikipedia, the others are average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years.",
-    "treeHelp": "Where three branches start together, their order is uncertain. The dog is placed where its ancestors left the <a href=\"https://en.wikipedia.org/wiki/Dog\">wolf</a>, 27,000 to 40,000 years ago. The red wolf is placed next to the coyote, but its origin is debated. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
+    "treeHelp": "Where three branches start together, their order is uncertain. The dog is placed where its ancestors left the <a href=\"https://en.wikipedia.org/wiki/Dog\">wolf</a>, 27,000 to 40,000 years ago. TimeTree disagrees with itself on the bat-eared fox, so it starts together with the other foxes. The two raccoon dogs are dated from <a href=\"https://en.wikipedia.org/wiki/Japanese_raccoon_dog\">Wikipedia</a>. The red wolf is placed next to the coyote, but its origin is debated. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
   }
 }

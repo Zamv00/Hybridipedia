@@ -15,7 +15,7 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `js/sections.js` | albero e ibridi documentati della famiglia scelta |
 | `js/tree.js` | albero evolutivo: disegno, distanza tra due specie e gruppi. I gruppi senza le due specie scelte diventano una riga sola |
 | `data/families.json` | nome, testi e fonti propri di ogni famiglia |
-| `data/<famiglia>/species.json` | nome comune e scientifico, cromosomi, peso e gravidanza (da AnAge, o dalla fonte in `source`), per id. La gravidanza manca se non è nota: la stima la salta |
+| `data/<famiglia>/species.json` | nome comune e scientifico, cromosomi, peso e gravidanza (da AnAge, o dalle fonti in `source`), per id. Un dato non trovato manca: la stima lo salta e la pagina scrive "Not known" |
 | `data/<famiglia>/tree.json` | albero evolutivo: ogni nodo ha l'età in milioni di anni e, se esiste, il nome del gruppo che ne discende |
 | `data/<famiglia>/hybrids.json` | incroci documentati o dubbi, con padre, madre e id delle fonti |
 | `data/<famiglia>/sources.json` | titolo, provenienza e link di ogni fonte |
@@ -27,11 +27,11 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 - La coppia scelta sta nell'indirizzo: `#padre-madre`, per esempio `#lion-tiger`. La famiglia si ricava dalle due specie.
 - Se la coppia è in `hybrids.json` si mostra quella voce. `bothWays` vale per tutti e due i versi.
 - Il confronto tra le specie si mostra sempre, la stima in percentuale solo se l'ibrido non è documentato. Da 20% in su è plausibile, sotto è improbabile.
-- La stima parte da 90 e scende per ogni differenza: tempo dalla separazione, cromosomi (di più se i numeri sono lontani), peso, gravidanza. Un tentativo fallito (`attemptsFailed`), o una fonte che ritiene l'incrocio impossibile (`believedImpossible`), la dimezza; nel secondo caso la risposta è sempre improbabile. In più, l'incrocio inverso documentato aggiunge 20 punti. I pesi sono scelti da noi: sugli ibridi documentati dà valori più alti nel 91% dei confronti tra i felidi e nel 93% tra i canidi, ma ocelot e puma restano al 15%, cane e volpe delle pampas al 20%.
+- La stima parte da 90 e scende per ogni differenza: tempo dalla separazione, cromosomi (di più se i numeri sono lontani), peso, gravidanza. Un tentativo fallito (`attemptsFailed`), o una fonte che ritiene l'incrocio impossibile (`believedImpossible`), la dimezza; nel secondo caso la risposta è sempre improbabile. In più, l'incrocio inverso documentato aggiunge 20 punti. I pesi sono scelti da noi: sugli ibridi documentati dà valori più alti nell'89% dei confronti tra i felidi e nel 92% tra i canidi, ma ocelot e puma restano al 15%, cane e volpe delle pampas al 20%.
 - `pairNotes` in `families.json` dà un testo e le sue fonti alle coppie senza ibridi noti di cui però si sa qualcosa.
 - `evidence` in `hybrids.json` dice la prova più forte trovata nelle fonti: `genetics` (DNA o cromosomi), `photo` (foto o esemplare conservato), `reports` (solo testi). Riguarda l'ibrido, non per forza l'animale nella foto della pagina.
 - `whySterile` in `hybrids.json` spiega una sterilità con una causa propria, al posto del testo comune.
-- L'albero dei felidi segue Li et al. 2016, le età sono le medie di TimeTree arrotondate. Il gatto domestico parte dal gatto selvatico africano 10.000 anni fa. Dove TimeTree dà la stessa età a più separazioni, i rami partono dallo stesso nodo. Per i canidi simili al lupo TimeTree si contraddice: le età vengono dalla voce Coyote di Wikipedia, le altre da TimeTree.
+- L'albero dei felidi segue Li et al. 2016, le età sono le medie di TimeTree arrotondate. Il gatto domestico parte dal gatto selvatico africano 10.000 anni fa. Dove TimeTree dà la stessa età a più separazioni, i rami partono dallo stesso nodo. Per i canidi simili al lupo TimeTree si contraddice: le età vengono dalla voce Coyote di Wikipedia, le altre da TimeTree. L'otocione parte insieme alle altre volpi, perché su di lui TimeTree si contraddice.
 
 ## Aggiungere
 
