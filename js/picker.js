@@ -1,6 +1,6 @@
-const capital = text => text[0].toUpperCase() + text.slice(1);
+import { isSmallGroup } from './tree.js';
 
-const hasGroups = node => (node.children ?? []).some(child => child.group || hasGroups(child));
+const capital = text => text[0].toUpperCase() + text.slice(1);
 
 // Chi non sta in un gruppo piccolo, come il manul, finisce in fondo tra gli altri.
 function groupSpecies({ tree, name }) {
@@ -12,7 +12,7 @@ function groupSpecies({ tree, name }) {
       else groups.set(group, [...(groups.get(group) ?? []), node]);
       return;
     }
-    const own = node.group && !hasGroups(node) ? node.group : group;
+    const own = isSmallGroup(node) ? node.group : group;
     node.children.forEach(child => visit(child, own));
   }
   visit(tree);

@@ -2,7 +2,7 @@ import { animateBar, compareHtml, estimateHtml, estimatePercent } from './compar
 import { sterility } from './fertility.js';
 import { createPicker } from './picker.js';
 import { createSections } from './sections.js';
-import { ageText, splitAge } from './tree.js';
+import { splitAge, yearsText } from './tree.js';
 
 const FILES = ['species', 'tree', 'hybrids', 'sources', 'credits'];
 const load = async name => (await fetch(`data/${name}.json`)).json();
@@ -139,7 +139,7 @@ function render() {
   $('result').innerHTML = resultHtml(result);
   animateBar($('result'));
   showSources(result);
-  const distance = `The ${species[father].name} and the ${species[mother].name} split about ${ageText(age)}.`;
+  const distance = `<strong>About ${yearsText(age)}</strong> since the ${species[father].name} and the ${species[mother].name} split`;
   showSections({ family, father, mother, distance });
 }
 

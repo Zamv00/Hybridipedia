@@ -2,6 +2,13 @@ const SVG = 'http://www.w3.org/2000/svg';
 const ROW = 32;
 const TICK_YEARS = 5;
 
+const hasGroups = node => (node.children ?? []).some(child => child.group || hasGroups(child));
+
+// I gruppi più piccoli con un nome, come Lynx: quelli grandi come Felinae ne contengono altri.
+export const isSmallGroup = node => Boolean(node.group) && !hasGroups(node);
+
+export const speciesIn = node => (typeof node === 'string' ? [node] : node.children.flatMap(speciesIn));
+
 export function pathTo(node, id) {
   if (node === id) return [node];
   for (const child of node.children ?? []) {
@@ -16,8 +23,12 @@ export function splitAge(tree, a, b) {
   return pathTo(tree, a).findLast(node => pathB.includes(node)).age;
 }
 
+export function yearsText(age) {
+  return age < 1 ? `${(age * 1e6).toLocaleString('en')} years` : `${age} million years`;
+}
+
 export function ageText(age) {
-  return age < 1 ? `${(age * 1e6).toLocaleString('en')} years ago` : `${age} million years ago`;
+  return `${yearsText(age)} ago`;
 }
 
 function add(svg, tag, attributes, text = '') {
@@ -35,7 +46,7 @@ function drawScale(svg, age, x, bottom) {
   add(svg, 'text', { x: x({ age: age / 2 }), y: bottom + 42, 'text-anchor': 'middle' }, 'Million years ago');
 }
 
-export function drawTree(svg, tree, species, a, b) {
+export function drawTree(svg, tree, species, { a, b, full }) {
   const pathA = a ? pathTo(tree, a) : [];
   const pathB = b ? pathTo(tree, b) : [];
   const split = pathA.findLast(node => pathB.includes(node));
@@ -48,22 +59,33 @@ export function drawTree(svg, tree, species, a, b) {
   let row = 0;
 
   // Il nome sta sul lato esterno del ramo, dove non passano altre linee.
-  function placeGroup(node, y, below, top) {
-    const position = node === tree ? { x: x(node) + 6, y: top + 17 } : { x: x(node) - 3, y: y + (below ? 17 : -8), 'text-anchor': 'end' };
-    groups.push([node.group, { ...position, class: node.genus ? 'group genus' : 'group' }]);
+  function placeGroup(node, y, below, bottom) {
+    const position = node === tree ? { x: x(node) + 6, y: bottom - 8 } : { x: x(node) - 3, y: y + (below ? 17 : -8), 'text-anchor': 'end' };
+    groups.push([node.group, { ...position, class: `group ${node === tree ? 'root' : ''} ${node.genus ? 'genus' : ''}` }]);
   }
 
+  // La data sta dal lato opposto al nome del gruppo. A sinistra della radice non c'è posto.
+  function placeSplit(node, y, below) {
+    lines.dot = { cx: x(node), cy: y, r: 7 };
+    const above = node.group ? below : !below;
+    const position = x(node) < 140 ? { x: x(node) + 14, y: y + 5 } : { x: x(node) - 10, y: y + (above ? -10 : 21), 'text-anchor': 'end' };
+    lines.date = [yearsText(node.age), { ...position, class: 'date' }];
+  }
+
+  const isFolded = node => !full && isSmallGroup(node) && !speciesIn(node).some(id => id === a || id === b);
+
   function place(node, below) {
-    if (typeof node === 'string') {
+    if (typeof node === 'string' || isFolded(node)) {
       const y = ROW * row++ + 18;
       labels.push([node, y]);
+      if (node.group) lines.push({ d: `M${x(node)} ${y}L${right} ${y - 8}V${y + 8}Z`, class: 'folded' });
       return y;
     }
     const ys = node.children.map((child, i) => place(child, i === node.children.length - 1));
     const y = (ys[0] + ys.at(-1)) / 2;
-    node.children.forEach((child, i) => lines.push({ on: onPath.has(child), d: `M${x(node)} ${y}V${ys[i]}H${x(child)}` }));
-    if (node.group) placeGroup(node, y, below, ys[0]);
-    if (node === split) lines.dot = { cx: x(node), cy: y, r: 7 };
+    node.children.forEach((child, i) => lines.push({ class: onPath.has(child) ? 'on' : '', d: `M${x(node)} ${y}V${ys[i]}H${x(child)}` }));
+    if (node.group) placeGroup(node, y, below, ys.at(-1));
+    if (node === split) placeSplit(node, y, below);
     return y;
   }
 
@@ -71,9 +93,13 @@ export function drawTree(svg, tree, species, a, b) {
   place(tree);
   drawScale(svg, tree.age, x, ROW * row + 4);
   // Le linee evidenziate per ultime, altrimenti le grigie le coprono.
-  lines.sort((l, m) => l.on - m.on).forEach(l => add(svg, 'path', { d: l.d, class: l.on ? 'on' : '' }));
+  lines.sort((l, m) => (l.class === 'on') - (m.class === 'on')).forEach(l => add(svg, 'path', l));
   if (lines.dot) add(svg, 'circle', lines.dot);
   for (const [name, attributes] of groups) add(svg, 'text', attributes, name);
-  for (const [id, y] of labels) add(svg, 'text', { x: right + 10, y: y + 5, class: id === a || id === b ? 'on' : '' }, species[id].name.replace(/^./, c => c.toUpperCase()));
+  if (lines.date) add(svg, 'text', lines.date[1], lines.date[0]);
+  for (const [node, y] of labels) {
+    const name = node.group ? `${node.group} (${speciesIn(node).length})` : species[node].name.replace(/^./, c => c.toUpperCase());
+    add(svg, 'text', { x: right + 10, y: y + 5, class: node === a || node === b ? 'on' : '' }, name);
+  }
   svg.style.height = `${ROW * row + 54}px`;
 }

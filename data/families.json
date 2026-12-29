@@ -24,7 +24,8 @@
         "davis"
       ]
     },
-    "treeNote": "Tree after <a href=\"https://doi.org/10.1101/gr.186668.114\">Li et al. 2016</a>, average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years. Where three branches start together, their order is uncertain. The domestic cat is placed where it was tamed from the <a href=\"https://en.wikipedia.org/wiki/African_wildcat\">African wildcat</a>, about 10,000 years ago. The faded names are the groups that descend from each common ancestor, not the ancestors themselves (Li et al. 2016, and <a href=\"https://en.wikipedia.org/wiki/Felidae\">Felidae</a>, <a href=\"https://en.wikipedia.org/wiki/Serval\">Serval</a> and <a href=\"https://en.wikipedia.org/wiki/Cheetah\">Cheetah</a> on Wikipedia)."
+    "treeNote": "Tree after <a href=\"https://doi.org/10.1101/gr.186668.114\">Li et al. 2016</a>, average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years.",
+    "treeHelp": "Where three branches start together, their order is uncertain. The domestic cat is placed where it was tamed from the <a href=\"https://en.wikipedia.org/wiki/African_wildcat\">African wildcat</a>, about 10,000 years ago. The faded names are the groups that descend from each common ancestor, not the ancestors themselves (Li et al. 2016, and <a href=\"https://en.wikipedia.org/wiki/Felidae\">Felidae</a>, <a href=\"https://en.wikipedia.org/wiki/Serval\">Serval</a> and <a href=\"https://en.wikipedia.org/wiki/Cheetah\">Cheetah</a> on Wikipedia)."
   },
   "canids": {
     "name": "Canids",
@@ -133,6 +134,7 @@
         "believedImpossible": true
       }
     ],
-    "treeNote": "Dates for the wolf-like canids from <a href=\"https://en.wikipedia.org/wiki/Coyote\">Coyote</a> on Wikipedia, the others are average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years. Where three branches start together, their order is uncertain. The dog is placed where its ancestors left the <a href=\"https://en.wikipedia.org/wiki/Dog\">wolf</a>, 27,000 to 40,000 years ago. The red wolf is placed next to the coyote, but its origin is debated. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
+    "treeNote": "Dates for the wolf-like canids from <a href=\"https://en.wikipedia.org/wiki/Coyote\">Coyote</a> on Wikipedia, the others are average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years.",
+    "treeHelp": "Where three branches start together, their order is uncertain. The dog is placed where its ancestors left the <a href=\"https://en.wikipedia.org/wiki/Dog\">wolf</a>, 27,000 to 40,000 years ago. The red wolf is placed next to the coyote, but its origin is debated. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
   }
 }
