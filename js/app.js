@@ -73,13 +73,13 @@ function findResult(age) {
   const comparisonSources = [...family.comparisonSources, species[father].source, species[mother].source].filter(Boolean);
   if (known?.answer === 'documented') {
     const why = sterility(known, family);
-    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? []), ...comparisonSources] };
+    return { ...known, why, comparison: compareHtml(...parents), sources: [...known.sources, ...(why?.sources ?? [])], comparisonSources };
   }
   const opposite = findOpposite();
   const note = findNote();
   const guess = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.believedImpossible });
   const result = { answer: guess.plausible && !note?.believedImpossible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, note, guess.plausible)) };
-  return { ...result, comparison: estimateHtml(...parents, guess, family), sources: [...result.sources, ...comparisonSources] };
+  return { ...result, comparison: estimateHtml(...parents, guess, family), comparisonSources };
 }
 
 function resultHtml(result) {
@@ -108,12 +108,18 @@ const link = (url, text) => `<a href="${url}">${text}</a>`;
 
 function photoCredit(id, result) {
   const { by, lic, url } = credits[id];
-  return `<li>${link(url, species[id] ? title(id) : result.name)}: ${by || 'unknown author'}, ${lic}</li>`;
+  return `<li><img src="img/${id}.jpg" alt=""><div>${link(url, species[id] ? title(id) : result.name)}<small>${by || 'unknown author'}, ${lic}</small></div></li>`;
 }
 
+const sourcesHtml = ids => [...ids].map(id =>
+  `<li>${link(sources[id].url, sources[id].title)}<small>${sources[id].where}</small></li>`).join('');
+
 function showSources(result) {
-  $('sources').innerHTML = [...new Set(result.sources)].map(id =>
-    `<li>${link(sources[id].url, sources[id].title)}. ${sources[id].where}</li>`).join('');
+  const about = new Set(result.sources);
+  const comparison = new Set(result.comparisonSources.filter(id => !about.has(id)));
+  $('about').textContent = result.answer === 'documented' ? 'About this hybrid' : 'About this pair';
+  $('sources').innerHTML = sourcesHtml(about);
+  $('comparison-sources').innerHTML = sourcesHtml(comparison);
   $('photos').innerHTML = [father, mother, result.photo].filter(Boolean)
     .map(id => photoCredit(id, result)).join('');
 }

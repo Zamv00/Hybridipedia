@@ -130,9 +130,14 @@ summary { cursor: pointer; padding-block: 10px }
 #known span { color: #c4d6cc; font-size: 15px }
 
 footer { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px clamp(24px, 4vw, 56px) }
-footer ul { margin: 12px 0 0; padding: 0; list-style: none; overflow-wrap: anywhere }
-footer li { margin-bottom: 8px; color: var(--soft) }
-footer a { color: var(--ink) }
+footer h3 { margin: 18px 0 8px; font-size: 17px }
+footer ul { margin: 0 0 28px; padding: 0; list-style: none; overflow-wrap: anywhere }
+footer li { padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.35 }
+footer small { display: block; margin-top: 2px }
+footer a { font-weight: 500; text-decoration-color: var(--soft); text-underline-offset: 3px }
+footer a:hover { text-decoration-color: currentColor }
+#photos li { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 14px }
+#photos img { aspect-ratio: 3 / 2; border-radius: 6px }
 a { color: inherit }
 
 @media (max-width: 900px) {
