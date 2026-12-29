@@ -24,8 +24,8 @@ small, i { color: var(--soft); font-size: 15px }
 header, .result, .tree, .known, footer { padding: clamp(24px, 4vw, 52px) max(16px, calc((100% - 1160px) / 2)) }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--band); color: #fff; padding-block: 18px 22px }
 header h1 { flex-basis: 100% }
-.logo { display: flex; align-items: center; font-size: 28px; font-weight: 700; line-height: 1.1; text-decoration: none }
-.logo span { color: #c4d6cc }
+.logo { color: #6fb592; display: flex; align-items: center; font-size: 28px; font-weight: 700; line-height: 1.1; text-decoration: none }
+.logo span { color: #ff9a4d }
 .logo img { width: 38px; margin-right: 10px }
 #families:empty { display: none }
 #families { display: flex; gap: 12px }
