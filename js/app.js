@@ -158,6 +158,8 @@ function readHash() {
 const openPicker = createPicker($('picker'));
 $('father').onclick = () => openPicker({ role: 'father', family, chosen: father, other: mother, then: id => { location.hash = `${id}-${mother}`; } });
 $('mother').onclick = () => openPicker({ role: 'mother', family, chosen: mother, other: father, then: id => { location.hash = `${father}-${id}`; } });
+// La risposta è molto più su dell'elenco: senza tornarci non si vedrebbe che è cambiata.
+$('known').onclick = ({ target }) => { if (target.closest('a')) $('result').scrollIntoView(); };
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 
 if (families.length > 1) {

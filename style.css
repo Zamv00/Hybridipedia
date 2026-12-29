@@ -10,6 +10,7 @@
 :root[data-theme=light] { color-scheme: light }
 :root[data-theme=dark] { color-scheme: dark }
 
+html { scroll-behavior: smooth }
 * { box-sizing: border-box; min-width: 0 }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 'Schibsted Grotesk', system-ui, sans-serif }
 img { display: block; width: 100%; object-fit: cover; object-position: 50% 25% }
@@ -116,9 +117,15 @@ summary { cursor: pointer; padding-block: 10px }
 
 .known { background: var(--band); color: #fff }
 #trees, #known { margin-top: 16px }
-.hybrids { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 24px; padding-bottom: 16px }
+.hybrids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 24px; padding-bottom: 16px }
+.hybrids.with-photo { row-gap: 22px; padding-block: 4px 28px }
+#known h3 { margin-bottom: 8px; font-size: 17px }
 #known a { display: block; padding: 12px 0; color: #fff; text-decoration: none; border-top: 1px solid #456a5c }
+#known .with-photo a { padding: 0; border: 0 }
+#known img { aspect-ratio: 3 / 2; margin-bottom: 8px; background: #0e1a15; border-radius: 6px }
 #known a:hover b { text-decoration: underline }
+#known a[aria-current=true] b { color: #ff9a4d }
+#known a[aria-current=true] img { outline: 3px solid #ff9a4d }
 #known b, #known span { display: block }
 #known span { color: #c4d6cc; font-size: 15px }
 
@@ -148,4 +155,7 @@ a { color: inherit }
 /* Qui i nomi dei gruppi non ci stanno. */
 @media (max-width: 359px) { .tree text.group { display: none } }
 
-@media (prefers-reduced-motion: reduce) { #swap, #families a, .bar span { transition: none; scale: none !important } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  #swap, #families a, .bar span { transition: none; scale: none !important }
+}

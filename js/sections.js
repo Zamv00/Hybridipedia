@@ -2,15 +2,26 @@ import { drawTree } from './tree.js';
 
 const title = species => species.name[0].toUpperCase() + species.name.slice(1);
 
-function hybridLinks({ hybrids, species }) {
-  return hybrids.filter(h => h.answer === 'documented').map(h =>
-    `<a href="#${h.father}-${h.mother}"><b>${h.name}</b><span>${title(species[h.father])} × ${species[h.mother].name}</span></a>`).join('');
+function hybridLink({ father, mother, bothWays, name, photo }, species) {
+  const pairs = bothWays ? `${father}-${mother} ${mother}-${father}` : `${father}-${mother}`;
+  return `
+    <a href="#${father}-${mother}" data-pairs="${pairs}">
+      ${photo ? `<img src="img/${photo}.jpg" alt="" loading="lazy">` : ''}
+      <b>${name}</b><span>${title(species[father])} × ${species[mother].name}</span>
+    </a>`;
 }
 
 const treeHtml = family =>
   `<p></p><svg role="img" aria-label="Evolutionary tree of the ${family.name.toLowerCase()}"></svg><small>${family.treeNote}</small>`;
 
-const hybridsHtml = family => `<div class="hybrids">${hybridLinks(family)}</div>`;
+function hybridsHtml({ hybrids, species }) {
+  const documented = hybrids.filter(h => h.answer === 'documented');
+  const links = list => list.map(h => hybridLink(h, species)).join('');
+  return `
+    <div class="hybrids with-photo">${links(documented.filter(h => h.photo))}</div>
+    <h3>No free photo yet</h3>
+    <div class="hybrids">${links(documented.filter(h => !h.photo))}</div>`;
+}
 
 function fill(container, families, html) {
   container.innerHTML = families.map(family =>
@@ -30,6 +41,13 @@ export function createSections(families, treeContainer, hybridContainer) {
     drawTree(trees[i].querySelector('svg'), tree, species, ...(families[i] === pair.family ? [pair.father, pair.mother] : []));
   }
 
+  function markChosen() {
+    for (const link of hybridContainer.querySelectorAll('a')) {
+      const chosen = link.dataset.pairs.split(' ').includes(`${pair.father}-${pair.mother}`);
+      link.setAttribute('aria-current', chosen);
+    }
+  }
+
   const drawAll = () => trees.forEach((_, i) => draw(i));
   trees.forEach((details, i) => { details.ontoggle = () => draw(i); });
   addEventListener('resize', drawAll);
@@ -40,6 +58,7 @@ export function createSections(families, treeContainer, hybridContainer) {
     }
     pair = next;
     trees.forEach((details, i) => { details.querySelector('p').textContent = families[i] === pair.family ? pair.distance : ''; });
+    markChosen();
     drawAll();
   };
 }
