@@ -24,8 +24,25 @@
         "davis"
       ]
     },
+    "pairNotes": [
+      {
+        "groups": [
+          [
+            "oncilla"
+          ],
+          [
+            "southernoncilla"
+          ]
+        ],
+        "text": "We have found no record of this cross. They were seen as one species until 2013, but DNA shows that the two populations do not breed with each other in the wild.",
+        "sources": [
+          "trigo",
+          "wiki-southernoncilla"
+        ]
+      }
+    ],
     "treeNote": "Tree after <a href=\"https://doi.org/10.1101/gr.186668.114\">Li et al. 2016</a>, average dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years.",
-    "treeHelp": "Where three branches start together, their order is uncertain. The domestic cat is placed where it was tamed from the <a href=\"https://en.wikipedia.org/wiki/African_wildcat\">African wildcat</a>, about 10,000 years ago. The faded names are the groups that descend from each common ancestor, not the ancestors themselves (Li et al. 2016, and <a href=\"https://en.wikipedia.org/wiki/Felidae\">Felidae</a>, <a href=\"https://en.wikipedia.org/wiki/Serval\">Serval</a> and <a href=\"https://en.wikipedia.org/wiki/Cheetah\">Cheetah</a> on Wikipedia)."
+    "treeHelp": "Where three branches start together, their order is uncertain. The domestic cat is placed where it was tamed from the <a href=\"https://en.wikipedia.org/wiki/African_wildcat\">African wildcat</a>, about 10,000 years ago. For the Sunda leopard cat we found no exact date: <a href=\"https://en.wikipedia.org/wiki/Sunda_leopard_cat\">Wikipedia</a> only says the Middle Pleistocene, 770,000 to 130,000 years ago, so 500,000 years is our choice. The faded names are the groups that descend from each common ancestor, not the ancestors themselves (Li et al. 2016, and <a href=\"https://en.wikipedia.org/wiki/Felidae\">Felidae</a>, <a href=\"https://en.wikipedia.org/wiki/Serval\">Serval</a> and <a href=\"https://en.wikipedia.org/wiki/Cheetah\">Cheetah</a> on Wikipedia)."
   },
   "canids": {
     "name": "Canids",

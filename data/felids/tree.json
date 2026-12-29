@@ -20,7 +20,7 @@
           { "age": 3.5, "children": [
             "pampascat",
             { "age": 2.4, "children": [
-              "oncilla",
+              { "age": 1.5, "children": ["oncilla", "southernoncilla"] },
               { "age": 1.6, "children": ["geoffroy", "kodkod"] } ] } ] } ] },
         { "age": 10.2, "children": [
           { "age": 6.1, "group": "Lynx", "genus": true, "children": [
@@ -38,7 +38,7 @@
                 "rusty",
                 { "age": 5.8, "children": [
                   "flathead",
-                  { "age": 3.3, "children": ["leopardcat", "fishing"] } ] } ] },
+                  { "age": 3.3, "children": [ { "age": 0.5, "children": ["leopardcat", "sundaleopardcat"] }, "fishing" ] } ] } ] },
               { "age": 4.4, "group": "Felis", "genus": true, "children": [
                 "jungle",
                 { "age": 3.2, "children": [
@@ -47,5 +47,5 @@
                     "sand",
                     { "age": 1.9, "children": [
                       "wildcat",
-                      { "age": 0.01, "children": ["lybica", "cat"] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] }
+                      { "age": 1.6, "children": [ "mountaincat", { "age": 0.01, "children": ["lybica", "cat"] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] } ] }
 ] }

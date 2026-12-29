@@ -130,9 +130,9 @@
   "url": "https://commons.wikimedia.org/wiki/File:Sandkat1_(Felis_margarita).jpg"
  },
  "oncilla": {
-  "by": "Groumfy69 (this is a southern oncilla, Leopardus guttulus)",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Leopardus_guttulus_-_Parc_des_F%C3%A9lins.jpg"
+  "by": "Thomaz de Carvalho Callado",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Snethlage%27s_Tigrina_imported_from_iNaturalist_photo_354017009_on_2_August_2024_(cropped).jpg"
  },
  "wildcat": {
   "by": "Charlie Marshall",
@@ -263,5 +263,20 @@
   "by": "D. Mills et al., Ecology and Evolution, 2019 (cropped)",
   "lic": "CC BY 4.0",
   "url": "https://doi.org/10.1002/ece3.5391"
+ },
+ "mountaincat": {
+  "by": "西宁野生动物园, cropped",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chinese_Mountain_Cat_(Felis_Bieti)_in_XiNing_Wild_Zoo_2.jpg"
+ },
+ "sundaleopardcat": {
+  "by": "Forest Botial-Jarvis",
+  "lic": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/observations/32991013"
+ },
+ "southernoncilla": {
+  "by": "Groumfy69",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Leopardus_guttulus_-_Parc_des_F%C3%A9lins.jpg"
  }
 }

@@ -36,5 +36,8 @@
   "lybica": { "name": "African wildcat", "latin": "Felis lybica", "chromosomes": 38, "kg": 5.5, "pregnancy": 64 },
   "marbled": { "name": "marbled cat", "latin": "Pardofelis marmorata", "chromosomes": 38, "kg": 3.5, "pregnancy": 97 },
   "asiangolden": { "name": "Asian golden cat", "latin": "Catopuma temminckii", "chromosomes": 38, "kg": 13.5, "pregnancy": 95 },
-  "bay": { "name": "bay cat", "latin": "Catopuma badia", "chromosomes": 38, "kg": 3.5, "source": "wiki-bay" }
+  "bay": { "name": "bay cat", "latin": "Catopuma badia", "chromosomes": 38, "kg": 3.5, "source": "wiki-bay" },
+  "mountaincat": { "name": "Chinese mountain cat", "latin": "Felis bieti", "chromosomes": 38, "kg": 7.8, "source": ["wiki-mountaincat", "murphy"] },
+  "southernoncilla": { "name": "southern oncilla", "latin": "Leopardus guttulus", "chromosomes": 36, "kg": 2.2, "source": "wiki-southernoncilla" },
+  "sundaleopardcat": { "name": "Sunda leopard cat", "latin": "Prionailurus javanensis", "chromosomes": 38, "kg": 2.2, "source": ["wiki-sundaleopardcat", "murphy"] }
 }

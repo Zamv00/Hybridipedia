@@ -49,5 +49,11 @@
   "adw-kodkod": { "title": "Leopardus guigna, for the pregnancy of the kodkod", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Leopardus_guigna/" },
   "adw-pampas": { "title": "Leopardus colocolo, for the pregnancy of the pampas cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Leopardus_colocolo/" },
   "adw-andean": { "title": "Leopardus jacobitus, for the weight of the Andean cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Leopardus_jacobitus/" },
-  "adw-flat": { "title": "Prionailurus planiceps, for weight (middle of the range) and pregnancy of the flat-headed cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Prionailurus_planiceps/" }
+  "adw-flat": { "title": "Prionailurus planiceps, for weight (middle of the range) and pregnancy of the flat-headed cat", "where": "Animal Diversity Web", "url": "https://animaldiversity.org/accounts/Prionailurus_planiceps/" },
+  "wiki-mountaincat": { "title": "Chinese mountain cat, for its weight (middle of the range)", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Chinese_mountain_cat" },
+  "wiki-southernoncilla": { "title": "Leopardus guttulus, the southern oncilla, for its weight (middle of the range)", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Leopardus_guttulus" },
+  "wiki-sundaleopardcat": { "title": "Sunda leopard cat, for its weight (middle of the range)", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sunda_leopard_cat" },
+  "yu": { "title": "Genomic evidence for the Chinese mountain cat as a wildcat conspecific and its introgression to domestic cats", "where": "H. Yu et al., Science Advances, 2021", "url": "https://doi.org/10.1126/sciadv.abg0221" },
+  "sartor": { "title": "The role of the environment in the spatial dynamics of an extensive hybrid zone between two neotropical cats (abstract)", "where": "C. Sartor et al., Journal of Evolutionary Biology, 2021", "url": "https://doi.org/10.1111/jeb.13761" },
+  "trindade": { "title": "Genome-Wide SNPs Clarify a Complex Radiation and Support Recognition of an Additional Cat Species", "where": "F. Trindade et al., Molecular Biology and Evolution, 2021", "url": "https://doi.org/10.1093/molbev/msab222" }
 }
