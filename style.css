@@ -76,7 +76,8 @@ summary { cursor: pointer; padding-block: 10px }
 
 .tree details[open] { padding-bottom: 20px }
 .tree { padding-top: 0 }
-.tree p { margin-block: 8px 20px }
+.tree p { margin-block: 0 20px }
+.tree p:empty { display: none }
 .tree svg { display: block; width: 100%; height: 520px; overflow: visible }
 .tree path { fill: none; stroke: var(--line); stroke-width: 2 }
 .tree path.guide { stroke-width: 1; stroke-dasharray: 2 5 }
@@ -88,7 +89,7 @@ summary { cursor: pointer; padding-block: 10px }
 .tree circle { fill: var(--accent) }
 
 .known { background: var(--band); color: #fff }
-#known { margin-top: 16px }
+#trees, #known { margin-top: 16px }
 .hybrids { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 24px; padding-bottom: 16px }
 #known a { display: block; padding: 12px 0; color: #fff; text-decoration: none; border-top: 1px solid #456a5c }
 #known a:hover b { text-decoration: underline }

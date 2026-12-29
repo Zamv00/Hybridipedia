@@ -8,7 +8,7 @@ function hybridLinks({ hybrids, species }) {
 }
 
 const treeHtml = family =>
-  `<svg role="img" aria-label="Evolutionary tree of the ${family.name.toLowerCase()}"></svg><small>${family.treeNote}</small>`;
+  `<p></p><svg role="img" aria-label="Evolutionary tree of the ${family.name.toLowerCase()}"></svg><small>${family.treeNote}</small>`;
 
 const hybridsHtml = family => `<div class="hybrids">${hybridLinks(family)}</div>`;
 
@@ -39,6 +39,7 @@ export function createSections(families, treeContainer, hybridContainer) {
       for (const list of [trees, lists]) list.forEach((details, i) => { details.open = families[i] === next.family; });
     }
     pair = next;
+    trees.forEach((details, i) => { details.querySelector('p').textContent = families[i] === pair.family ? pair.distance : ''; });
     drawAll();
   };
 }

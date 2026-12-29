@@ -133,8 +133,8 @@ function render() {
   $('result').innerHTML = resultHtml(result);
   animateBar($('result'));
   showSources(result);
-  $('distance').textContent = `The ${species[father].name} and the ${species[mother].name} split about ${ageText(age)}.`;
-  showSections({ family, father, mother });
+  const distance = `The ${species[father].name} and the ${species[mother].name} split about ${ageText(age)}.`;
+  showSections({ family, father, mother, distance });
 }
 
 function showFamily(next) {
