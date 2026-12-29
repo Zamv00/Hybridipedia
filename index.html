@@ -38,13 +38,17 @@
   <section id="result" class="result" aria-live="polite"></section>
 
   <section class="tree">
-    <h2>How far apart they are</h2>
-    <div id="tree"></div>
+    <details class="fold" open>
+      <summary><h2>How far apart they are</h2></summary>
+      <div id="tree"></div>
+    </details>
   </section>
 
   <section class="known">
-    <h2>Documented hybrids</h2>
-    <div id="known"></div>
+    <details class="fold" open>
+      <summary><h2>Documented hybrids</h2></summary>
+      <div id="known"></div>
+    </details>
   </section>
 </main>
 
@@ -61,18 +65,18 @@
 </dialog>
 
 <footer>
-  <div>
-    <h2>Sources</h2>
+  <details class="fold" open>
+    <summary><h2>Sources</h2></summary>
     <h3 id="about"></h3>
     <ul id="sources"></ul>
     <h3>Weight, pregnancy and chromosomes</h3>
     <ul id="comparison-sources"></ul>
-  </div>
-  <div>
-    <h2>Photo credits</h2>
+  </details>
+  <details class="fold" open>
+    <summary><h2>Photo credits</h2></summary>
     <h3>Photos of this pair</h3>
     <ul id="photos"></ul>
-  </div>
+  </details>
 </footer>
 <script type="module" src="js/app.js"></script>
 </body>
