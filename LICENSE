@@ -22,6 +22,9 @@ SOFTWARE.
 
 ---
 
-This license does not cover the photos in "img", which keep the licenses of
-their authors, listed in "data/*/credits.json" and in "credits.html", nor the
-typeface in "fonts", under the SIL Open Font License (see "fonts/OFL.txt").
+This license does not cover:
+- the photos in "img", which keep the licenses of their authors, listed in
+  "data/*/credits.json" and in "credits.html";
+- "og.jpg" and "docs/screenshot.jpg", which contain some of those photos;
+- the typeface in "fonts", under the SIL Open Font License (see
+  "fonts/OFL.txt").
