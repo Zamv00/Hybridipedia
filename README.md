@@ -4,7 +4,9 @@ Pick two animals of the same family and find out whether they can have a hybrid,
 
 **[Open the site](https://zamv00.github.io/Hybridipedia/)**
 
-![Puma and jaguar: no confirmed hybrid, with our estimate and a comparison of the two species](docs/screenshot.jpg)
+![Lion and tiger: the liger, a documented hybrid, with its fertility and how we know about it](docs/screenshot.jpg)
+
+<sub>Photos: [lion](https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg) by Giles Laurent and [tiger](https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg) by Charles J. Sharp, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [ligers](https://commons.wikimedia.org/wiki/File:Liger_couple.jpg) by Hkandy, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).</sub>
 
 ## Sources
 
