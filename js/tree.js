@@ -1,6 +1,5 @@
 const SVG = 'http://www.w3.org/2000/svg';
 const ROW = 32;
-const TICK_YEARS = 5;
 
 const hasGroups = node => (node.children ?? []).some(child => child.group || hasGroups(child));
 
@@ -39,7 +38,8 @@ function add(svg, tag, attributes, text = '') {
 }
 
 function drawScale(svg, age, x, bottom) {
-  for (let years = 0; years <= age; years += TICK_YEARS) {
+  const step = age > 5 ? 5 : 1;
+  for (let years = 0; years <= age; years += step) {
     add(svg, 'path', { d: `M${x({ age: years })} 4V${bottom}`, class: 'guide' });
     add(svg, 'text', { x: x({ age: years }), y: bottom + 18, 'text-anchor': 'middle' }, years || 'Today');
   }

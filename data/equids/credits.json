@@ -1,0 +1,82 @@
+{
+ "horse": {
+  "by": "Mikel Ortega, retouched by Richard Bartz",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Biandintz_eta_zaldiak_-_modified2.jpg"
+ },
+ "przewalski": {
+  "by": "Claudia Feh",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Przewalskis_horse_02.jpg"
+ },
+ "donkey": {
+  "by": "Adrian Pingstone",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Donkey_in_Clovelly,_North_Devon,_England.jpg"
+ },
+ "wildass": {
+  "by": "H. Zell",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Equus_africanus_somaliensis_-_R%C3%A9serve_africaine_de_Sigean_01.jpg"
+ },
+ "onager": {
+  "by": "Rufus46",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Onager_Asiatischer_Wildesel_Equus_hemionus_onager_Zoo_Augsburg-11.jpg"
+ },
+ "kiang": {
+  "by": "Dr.GunjanPandey",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kiang_-_Gunjan_Pandey.jpg"
+ },
+ "plainszebra": {
+  "by": "Yathin S Krishnappa",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg"
+ },
+ "grevyszebra": {
+  "by": "Rainbirder",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Grevy%27s_Zebra_Stallion.jpg"
+ },
+ "mountainzebra": {
+  "by": "Yathin S Krishnappa",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Equus_zebra_hartmannae_-_Etosha_2015.jpg"
+ },
+ "mule": {
+  "by": "Iván Salvía",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Momo_260905.jpg"
+ },
+ "hinny": {
+  "by": "Tsaag Valren",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bardot_dans_le_Morbihan_04.jpg"
+ },
+ "zorse": {
+  "by": "The Zoologist, 1898",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Zoologist421898_080b.jpg"
+ },
+ "hebra": {
+  "by": "Fährtenleser",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Zorse_Eclyse,_Safariland_Stukenbrock.JPG"
+ },
+ "grevyszorse": {
+  "by": "Olliver",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Zebroid.jpg"
+ },
+ "zonkey": {
+  "by": "Shaun Swanepoel (cropped)",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Donkey_%C3%97_Plains_Zebra,_Cedarberg_Guest_Farm,_Cedarville,_South_Africa_imported_from_iNaturalist_photo_11786274_(cropped).jpg"
+ },
+ "grevysplains": {
+  "by": "ecovore (cropped)",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gr%C3%A9vy%27s_%C3%97_Plains_Zebra,_ol_pejeta_imported_from_iNaturalist_photo_401473965_(cropped).jpg"
+ }
+}

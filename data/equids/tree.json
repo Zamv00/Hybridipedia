@@ -1,0 +1,7 @@
+{ "age": 4.25, "group": "Living equids", "children": [
+  { "age": 0.1, "group": "Horses", "children": ["horse", "przewalski"] },
+  { "age": 1.8, "children": [
+    { "age": 1.6, "group": "Asses", "children": [
+      { "age": 0.16, "group": "African asses", "children": ["donkey", "wildass"] },
+      { "age": 0.33, "group": "Asiatic asses", "children": ["onager", "kiang"] } ] },
+    { "age": 1.1, "group": "Zebras", "children": ["plainszebra", "grevyszebra", "mountainzebra"] } ] } ] }

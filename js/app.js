@@ -77,7 +77,7 @@ function findResult(age) {
   }
   const opposite = findOpposite();
   const note = findNote();
-  const guess = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.believedImpossible });
+  const guess = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.attemptsFailed || note?.believedImpossible, chromosomeWeight: family.chromosomeWeight });
   const result = { answer: guess.plausible && !note?.believedImpossible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, note, guess.plausible)) };
   return { ...result, comparison: estimateHtml(...parents, guess, family), comparisonSources };
 }

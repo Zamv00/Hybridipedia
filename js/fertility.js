@@ -6,6 +6,7 @@ const isSterile = text => /sterile/i.test(text);
 export function sterility({ males, females, whySterile }, family) {
   if (!isSterile(males)) return null;
   if (whySterile) return { title: 'Why they are sterile', text: whySterile, sources: [] };
+  if (family.whySterile) return { title: 'Why they are sterile', ...family.whySterile };
   if (isSterile(females)) return {
     title: 'Why they are sterile',
     text: 'Our sources do not say why. In most sterile hybrids in this list only the males are affected, so a cross where the females are sterile too is unusual.',
