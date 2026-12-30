@@ -59,7 +59,7 @@
     "males": "Not known", "females": "Can be fertile", "record": "Wild, Minnesota, Maine and New Brunswick", "evidence": "genetics",
     "text": "One of the few felid hybrids found in the wild, where the ranges of the two species meet. DNA showed that the mothers were lynxes. One female hybrid was seen with three kittens.",
     "sources": ["homyack", "wiki-felid"] },
-  { "father": "ocelot", "mother": "bobcat", "name": "Ocebob", "answer": "documented",
+  { "father": "ocelot", "mother": "bobcat", "name": "Ocebob", "answer": "documented", "photo": "ocebob",
     "males": "Not reported in our sources", "females": "Not reported in our sources", "record": "Captivity, Texas, 1960s", "evidence": "photo",
     "text": "A pet shop owner in Texas bred several from a Mexican ocelot and a Texas bobcat. They had the spots of the ocelot with the head and tail of the bobcat.",
     "sources": ["messy-ocelot"] },
