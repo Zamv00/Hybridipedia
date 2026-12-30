@@ -32,7 +32,7 @@ A static page, with no framework and no build step: GitHub Pages serves the file
 - The chosen pair is in the address: `#father-mother`, for example `#lion-tiger`. The family follows from the two species.
 - If the pair is in `hybrids.json`, that entry is shown. `bothWays` covers both directions.
 - The comparison between the species is always shown, the estimate only if the hybrid is not documented. From 20% up it is plausible, below that improbable.
-- The estimate starts from 90 and goes down for each difference: time since the split, chromosomes (more if the numbers are far apart), weight, pregnancy. A failed attempt (`attemptsFailed`), or a source that believes the cross impossible (`believedImpossible`), halves it; in the second case the answer is always improbable. A documented hybrid with the parents swapped adds 20 points. `chromosomeWeight` in `families.json` changes how much the chromosomes count in a family: less among equids, where hybrids are born even between 64 and 32 chromosomes. The weights are our choice: documented hybrids get a higher value in 88% of the comparisons among felids and 94% among canids, but ocelot and puma stay at 15%, dog and pampas fox at 20%.
+- The estimate starts from 90 and goes down for each difference: time since the split, chromosomes (more if the numbers are far apart), weight, pregnancy. A failed attempt (`attemptsFailed`), or a source that believes the cross impossible (`believedImpossible`), halves it; in the second case the answer is always improbable. A documented hybrid with the parents swapped adds 20 points. `chromosomeWeight` in `families.json` changes how much the chromosomes count in a family: less among equids, where hybrids are born even between 64 and 32 chromosomes. The weights are our choice: documented hybrids get a higher value in 88% of the comparisons among felids and 93% among canids, but only 54% among equids, where almost all the pairs have had hybrids. Ocelot and puma stay at 15%, dog and pampas fox at 20%.
 - `pairNotes` in `families.json` gives a text and its sources to pairs with no known hybrid about which something is known. Here too `attemptsFailed` halves the estimate.
 - `evidence` in `hybrids.json` is the strongest evidence found in the sources: `genetics` (DNA or chromosomes), `photo` (photo or preserved specimen), `reports` (texts only). It is about the hybrid, not necessarily the animal in the photo on the page.
 - `whySterile` in `hybrids.json` explains a sterility with a cause of its own, in place of the common text. In `families.json` it applies to the whole family, with its sources.
@@ -40,7 +40,7 @@ A static page, with no framework and no build step: GitHub Pages serves the file
 
 ## Adding things
 
-- A family: an entry in `families.json` and a folder with the same five files. The weights of the estimate were checked on felids and canids: check them again with a new family.
+- A family: an entry in `families.json` and a folder with the same five files. The weights of the estimate work on felids and canids, not much on equids: check them again with a new family.
 - A hybrid: an entry in `hybrids.json` with its sources in `sources.json`; if there is a photo, also `img/` and `credits.json`.
 - A species: `species.json`, `tree.json`, the photo and its credits.
 

@@ -2,7 +2,7 @@
   "felids": {
     "name": "Felids",
     "title": "Can these two felids have a hybrid?",
-    "hybridsNote": "Ligers, tigons and leopons are born only in captivity. Ligers and tigons can have health problems, such as arthritis, cancer and organ failure, and breeding them is controversial (<a href=\"https://en.wikipedia.org/wiki/Liger\">Liger</a>, <a href=\"https://en.wikipedia.org/wiki/Tigon\">Tigon</a> and <a href=\"https://en.wikipedia.org/wiki/Panthera_hybrid\">Panthera hybrid</a> on Wikipedia). Other felid hybrids, such as those between lynxes and bobcats, are also born in the wild.",
+    "hybridsNote": "Ligers, tigons and leopons are born only in captivity. Ligers and tigons can have health problems, such as arthritis, cancer and organ failure, and breeding them is controversial (<a href=\"https://en.wikipedia.org/wiki/Liger\">Liger</a>, <a href=\"https://en.wikipedia.org/wiki/Tigon\">Tigon</a> and <a href=\"https://en.wikipedia.org/wiki/Panthera_hybrid\">Panthera hybrid</a> on Wikipedia). Other felid hybrids, such as those between lynxes and bobcats, are also born in the wild. As for crosses between wild and domestic cats, the <a href=\"https://doi.org/10.1177/1098612x251394023\">Feline Veterinary Medical Association</a> opposes breeding them, for the welfare of both.",
     "start": [
       "lion",
       "tiger"
@@ -207,6 +207,7 @@
     "young": "foal",
     "distantPairs": "But in this family even distant species have managed it.",
     "noRecordSources": [
+      "gray",
       "messy-other"
     ],
     "comparisonSources": [
@@ -214,7 +215,7 @@
       "wiki-zebroid"
     ],
     "chromosomeWeight": 0.85,
-    "estimateLimits": "In this family a different number of chromosomes lowers the estimate less than in the others: horses and zebras have had foals together, with 64 chromosomes against 32 to 46.",
+    "estimateLimits": "In this family a different number of chromosomes lowers the estimate less than in the others: horses and zebras have had foals together, with 64 chromosomes against 32 to 46. Almost all the pairs of this family have had foals, so here the number says little about which cross is easier.",
     "whySterile": {
       "text": "To make sperm or eggs, the chromosomes of the father and those of the mother must pair up. In these hybrids they differ in number and shape and pair badly. In a mule and a hinny, both males, researchers saw that the making of sperm stopped almost completely at this step.",
       "sources": [
@@ -232,42 +233,12 @@
             "donkey"
           ]
         ],
-        "text": "We have found no record of a foal. According to one source the two were mated, without success.",
+        "text": "We have found no record of a foal. A Przewalski's horse stallion was mated with several female donkeys, without success.",
         "sources": [
+          "gray",
           "messy-other"
         ],
         "attemptsFailed": true
-      },
-      {
-        "groups": [
-          [
-            "grevyszebra"
-          ],
-          [
-            "mountainzebra"
-          ]
-        ],
-        "text": "We have found no record of a foal. When a Grévy's zebra stallion was mated with mountain zebra mares, many pregnancies were lost.",
-        "sources": [
-          "messy-other"
-        ],
-        "attemptsFailed": true
-      },
-      {
-        "groups": [
-          [
-            "przewalski"
-          ],
-          [
-            "plainszebra",
-            "grevyszebra",
-            "mountainzebra"
-          ]
-        ],
-        "text": "The Przewalski's horse is reported to have had hybrids with zebras, probably sterile. But our source does not say with which of the three species.",
-        "sources": [
-          "messy-other"
-        ]
       }
     ],
     "treeNote": "Dates from <a href=\"https://doi.org/10.1073/pnas.1412627111\">Jónsson et al. 2014</a>, in the middle of the range they give. Horses from <a href=\"https://en.wikipedia.org/wiki/Przewalski%27s_horse\">Wikipedia</a>.",

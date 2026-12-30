@@ -1,4 +1,9 @@
 {
+  "gray": { "title": "Mammalian Hybrids: a check-list with bibliography", "where": "A. P. Gray, Commonwealth Agricultural Bureaux, 1954", "url": "https://wellcomecollection.org/works/rc69cy96" },
+  "rong": { "title": "A fertile mule and hinny in China (abstract)", "where": "R. Rong et al., Cytogenetics and Cell Genetics, 1988", "url": "https://doi.org/10.1159/000132531" },
+  "breen": { "title": "The chromosomes of two horse x zebra hybrids (abstract)", "where": "M. Breen and J. J. B. Gill, Hereditas, 1991", "url": "https://doi.org/10.1111/j.1601-5223.1991.tb03552.x" },
+  "iannuzzi": { "title": "Pooling strategy and chromosome painting characterize a living zebroid for the first time", "where": "A. Iannuzzi et al., PLoS ONE, 2017", "url": "https://doi.org/10.1371/journal.pone.0180158" },
+  "dalton": { "title": "Hiding in Plain Sight: Evidence of Hybridization between Cape Mountain Zebra and Plains Zebra", "where": "D. L. Dalton et al., African Journal of Wildlife Research, 2017", "url": "https://doi.org/10.3957/056.047.0059" },
   "wiki-equine": { "title": "Equine hybrid", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Equine_hybrid" },
   "wiki-mule": { "title": "Mule", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Mule" },
   "wiki-donkey": { "title": "Donkey", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Donkey" },

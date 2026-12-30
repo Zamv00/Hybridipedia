@@ -1,4 +1,7 @@
 {
+  "gray": { "title": "Mammalian Hybrids: a check-list with bibliography", "where": "A. P. Gray, Commonwealth Agricultural Bureaux, 1954", "url": "https://wellcomecollection.org/works/rc69cy96" },
+  "shuker-servical": { "title": "A surprise of servicals, with the account of the director of Los Angeles Zoo", "where": "K. Shuker, zoologist, ShukerNature, 2013", "url": "https://karlshuker.blogspot.com/2013/05/a-surprise-of-servicals.html" },
+  "shuker-pumapard": { "title": "Pumapards and lepumas", "where": "K. Shuker, zoologist, ShukerNature, 2014", "url": "https://karlshuker.blogspot.com/2014/07/pumapards-and-lepumas-unusual-feline.html" },
   "wiki-liger": { "title": "Liger", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Liger" },
   "wiki-tigon": { "title": "Tigon", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Tigon" },
   "wiki-panthera": { "title": "Panthera hybrid", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Panthera_hybrid" },

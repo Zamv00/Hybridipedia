@@ -1,4 +1,10 @@
 {
+  "gray": { "title": "Mammalian Hybrids: a check-list with bibliography", "where": "A. P. Gray, Commonwealth Agricultural Bureaux, 1954", "url": "https://wellcomecollection.org/works/rc69cy96" },
+  "mengel": { "title": "A Study of Dog-Coyote Hybrids and Implications concerning Hybridization in Canis (abstract)", "where": "R. M. Mengel, Journal of Mammalogy, 1971", "url": "https://doi.org/10.2307/1378675" },
+  "wheeldon": { "title": "Y-chromosome evidence supports asymmetric dog introgression into eastern coyotes", "where": "T. J. Wheeldon et al., Ecology and Evolution, 2013", "url": "https://doi.org/10.1002/ece3.693" },
+  "bohling": { "title": "Describing a developing hybrid zone between red wolves and coyotes in eastern North Carolina", "where": "J. H. Bohling et al., Evolutionary Applications, 2016", "url": "https://doi.org/10.1111/eva.12388" },
+  "gese": { "title": "Managing hybridization of a recovering endangered species: The red wolf as a case study (abstract)", "where": "E. M. Gese et al., Current Zoology, 2015", "url": "https://doi.org/10.1093/czoolo/61.1.191" },
+  "mallil": { "title": "Population genetics of the African wolf across its range: first evidence of hybridization with domestic dogs in Africa (abstract)", "where": "K. Mallil et al., Mammalian Biology, 2020", "url": "https://doi.org/10.1007/s42991-020-00059-1" },
   "wiki-canid": { "title": "Canid hybrid, also for the chromosomes of the species missing from the karyotype study", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Canid_hybrid" },
   "anage": { "title": "AnAge database, for weight and pregnancy", "where": "Human Ageing Genomic Resources", "url": "https://genomics.senescence.info/species/" },
   "karyotypes": { "title": "The Comparison of the Canidae Taxa with Karyotype Symmetry/Asymmetry Index, for the number of chromosomes", "where": "H. Eroğlu, Usak University Journal of Science and Natural Sciences, 2023", "url": "https://doi.org/10.47137/usufedbid.1245229" },
