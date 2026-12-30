@@ -1,5 +1,6 @@
 import { animateBar, compareHtml, estimateHtml, estimatePercent } from './compare.js';
 import { sterility } from './fertility.js';
+import { authorAndLicense } from './licenses.js';
 import { createPicker } from './picker.js';
 import { createSections } from './sections.js';
 import { splitAge, yearsText } from './tree.js';
@@ -93,7 +94,7 @@ function resultHtml(result) {
     </dl>
     ${result.why ? `<h3>${result.why.title}</h3><p>${result.why.text}</p>` : ''}` : '';
   return `
-    ${photo ? `<figure><img src="img/${result.photo}.jpg" alt="${result.name}"><small>Photo: ${photo.by || 'unknown author'}, ${photo.lic}</small></figure>` : ''}
+    ${photo ? `<figure><img src="img/${result.photo}.jpg" alt="${result.name}"><small>Photo: ${authorAndLicense(photo)}</small></figure>` : ''}
     <div>
       <span class="answer">${ANSWERS[result.answer]}</span>
       <h2>${result.name ?? (result.answer === 'doubtful' ? 'No confirmed hybrid' : 'No known hybrid')}</h2>
@@ -107,8 +108,7 @@ function resultHtml(result) {
 const link = (url, text) => `<a href="${url}">${text}</a>`;
 
 function photoCredit(id, result) {
-  const { by, lic, url } = credits[id];
-  return `<li><img src="img/${id}.jpg" alt=""><div>${link(url, species[id] ? title(id) : result.name)}<small>${by || 'unknown author'}, ${lic}</small></div></li>`;
+  return `<li><img src="img/${id}.jpg" alt=""><div>${link(credits[id].url, species[id] ? title(id) : result.name)}<small>${authorAndLicense(credits[id])}</small></div></li>`;
 }
 
 const sourcesHtml = ids => [...ids].map(id =>
