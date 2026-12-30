@@ -23,7 +23,7 @@ function hybridsHtml({ hybrids, species }) {
   const links = list => list.map(h => hybridLink(h, species)).join('');
   return `
     <div class="hybrids with-photo">${links(documented.filter(h => h.photo))}</div>
-    <h3>No free photo yet</h3>
+    <h3>No photo yet</h3>
     <div class="hybrids">${links(documented.filter(h => !h.photo))}</div>`;
 }
 

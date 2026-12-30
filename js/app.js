@@ -99,7 +99,7 @@ function resultHtml(result) {
       <h2>${result.name ?? (result.answer === 'doubtful' ? 'No confirmed hybrid' : 'No known hybrid')}</h2>
       <p>${result.text}</p>
       ${facts}
-      ${result.answer === 'documented' && !photo ? '<p><small>No free photo found yet.</small></p>' : ''}
+      ${result.answer === 'documented' && !photo ? '<p><small>No photo found yet.</small></p>' : ''}
     </div>
     ${result.comparison}`;
 }
