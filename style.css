@@ -17,7 +17,7 @@ html { scroll-behavior: smooth }
 * { box-sizing: border-box; min-width: 0 }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 'Schibsted Grotesk', system-ui, sans-serif }
 img { display: block; width: 100%; object-fit: cover; object-position: 50% 25% }
-/* Qui la testa è sul bordo destro. */
+/* Here the head is on the right edge. */
 img[src$="jaglion.jpg"] { object-position: 100% 25% }
 h1, h2, h3, p { margin: 0; text-wrap: balance }
 h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.05 }
@@ -110,7 +110,7 @@ summary { cursor: pointer }
 .show-all { margin-bottom: 16px; padding: 8px 16px; border: 2px solid var(--line); border-radius: 10px; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer }
 .show-all:hover { border-color: var(--soft) }
 .help summary { padding-block: 10px; font-size: 15px; font-weight: 500 }
-/* I nomi delle specie escono a destra del disegno: qui si lascia loro il posto. */
+/* The species names stick out to the right of the drawing: this leaves room for them. */
 .tree svg { display: block; width: calc(100% - 180px); height: 520px; overflow: visible }
 .tree path { fill: none; stroke: var(--line); stroke-width: 2 }
 .tree path.guide { stroke-width: 1; stroke-dasharray: 2 5 }
@@ -120,7 +120,7 @@ summary { cursor: pointer }
 .tree text.group { font-size: 12px; opacity: .75 }
 .tree text.genus { font-style: italic }
 .tree text.on { fill: var(--ink); font-weight: 700 }
-/* Il contorno del colore di fondo tiene leggibile la data sopra le linee. */
+/* The outline in the background color keeps the date readable over the lines. */
 .tree text.date { fill: var(--accent); font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 5px }
 .tree circle { fill: var(--accent) }
 
@@ -158,7 +158,7 @@ a { color: inherit }
 
 @media (max-width: 900px) {
   .result > div:first-child, .result > .compare { grid-column: 1 / -1 }
-  /* Coprirebbero altri nomi. La data è già scritta sopra l'albero. */
+  /* They would cover other names. The date is already written above the tree. */
   .tree text.date, .tree text.root { display: none }
 }
 
@@ -176,7 +176,7 @@ a { color: inherit }
   .hybrids { grid-template-columns: 1fr 1fr }
 }
 
-/* Qui i nomi dei gruppi non ci stanno. */
+/* The group names do not fit here. */
 @media (max-width: 359px) { .tree text.group { display: none } }
 
 @media (prefers-reduced-motion: reduce) {

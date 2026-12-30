@@ -21,7 +21,7 @@ function row(name, a, b, verdict) {
   return `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td><td class="${shared ? '' : 'apart'}">${verdict}</td></tr>`;
 }
 
-// Per alcune specie rare un dato può mancare.
+// A value can be missing for some rare species.
 function factRow(name, a, b, unit, judge) {
   const text = value => (value ? `${value}${unit}` : 'Not known');
   return row(name, text(a), text(b), a && b ? judge(a, b) : '');
@@ -62,7 +62,7 @@ export function estimateHtml(a, b, age, { label, bar }, family) {
     </div>`;
 }
 
-// Di solito la barra è sotto lo schermo: se partisse subito, l'animazione finirebbe prima di vederla.
+// The bar is usually below the screen: if it started at once, the animation would end before anyone sees it.
 const whenSeen = new IntersectionObserver(entries => {
   for (const { isIntersecting, target } of entries) {
     if (!isIntersecting) continue;

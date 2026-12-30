@@ -46,7 +46,7 @@ function findOpposite() {
   return hybrids.find(h => h.answer === 'documented' && h.father === mother && h.mother === father);
 }
 
-// Coppie senza ibridi noti di cui però una fonte parla.
+// Pairs with no known hybrid that a source still talks about.
 function findNote() {
   return family.pairNotes?.find(({ groups }) => {
     const [a, b] = [father, mother].map(id => groups.findIndex(group => group.includes(id)));
@@ -164,7 +164,7 @@ function readHash() {
 const openPicker = createPicker($('picker'));
 $('father').onclick = () => openPicker({ role: 'father', family, chosen: father, other: mother, then: id => { location.hash = `${id}-${mother}`; } });
 $('mother').onclick = () => openPicker({ role: 'mother', family, chosen: mother, other: father, then: id => { location.hash = `${father}-${id}`; } });
-// La risposta è molto più su dell'elenco: senza tornarci non si vedrebbe che è cambiata.
+// The answer is far above the list: without scrolling back nobody would see that it changed.
 $('known').onclick = ({ target }) => { if (target.closest('a')) $('result').scrollIntoView(); };
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 

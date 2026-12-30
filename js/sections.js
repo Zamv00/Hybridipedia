@@ -56,7 +56,7 @@ export function createSections(treeContainer, hybridContainer) {
   }
 
   addEventListener('resize', draw);
-  // Da chiuso l'albero non ha larghezza: va ridisegnato quando si riapre.
+  // A closed tree has no width: it must be redrawn when it opens again.
   treeContainer.closest('details').addEventListener('toggle', () => { if (pair) draw(); });
 
   return function show(next) {

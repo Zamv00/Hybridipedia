@@ -1,5 +1,5 @@
-// Formula nostra, non presa da uno studio: ogni differenza abbassa la stima.
-// I pesi sono scelti a mano e controllati sugli ibridi documentati.
+// Our own formula, not taken from a study: every difference lowers the estimate.
+// The weights are chosen by hand and checked on the documented hybrids.
 const START = 90;
 const TWO_CHROMOSOMES_APART = 0.7;
 const FAILED_ATTEMPTS = 0.5;
@@ -7,7 +7,7 @@ const OPPOSITE_BORN = 20;
 
 export const ratio = (a, b) => Math.max(a, b) / Math.min(a, b);
 
-// Se un numero non è noto si suppone una differenza, più grande se la separazione è antica: saltarla alzerebbe la stima.
+// If a number is not known we assume a difference, larger for an older split: skipping it would raise the estimate.
 const chromosomeGap = (a, b, age) => (a.chromosomes && b.chromosomes ? Math.abs(a.chromosomes - b.chromosomes) / 2 : age);
 
 export function estimate(a, b, age, { oppositeBorn = false, attemptsFailed = false, chromosomeWeight = TWO_CHROMOSOMES_APART } = {}) {

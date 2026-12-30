@@ -2,7 +2,7 @@ import { isSmallGroup } from './tree.js';
 
 const capital = text => text[0].toUpperCase() + text.slice(1);
 
-// Chi non sta in un gruppo piccolo, come il manul, finisce in fondo tra gli altri.
+// Species outside any small group, such as the manul, go at the end with the others.
 function groupSpecies({ tree, name }) {
   const groups = new Map();
   const others = [];
@@ -49,7 +49,7 @@ export function createPicker(dialog) {
   };
   list.onclick = ({ target }) => { if (target.value) pick(target.value); };
   dialog.querySelector('.close').onclick = () => dialog.close();
-  // Un clic fuori dal pannello arriva al dialog stesso.
+  // A click outside the panel lands on the dialog itself.
   dialog.onclick = ({ target }) => { if (target === dialog) dialog.close(); };
 
   return function open({ role, family, chosen, other, then }) {
@@ -59,7 +59,7 @@ export function createPicker(dialog) {
     search.value = '';
     filter();
     dialog.showModal();
-    // Sul telefono la tastiera coprirebbe la lista: si apre solo toccando la ricerca.
+    // On a phone the keyboard would cover the list: it opens only by tapping the search.
     if (matchMedia('(hover: hover)').matches) search.focus();
   };
 }

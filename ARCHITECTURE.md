@@ -1,49 +1,49 @@
-# Architettura
+# Architecture
 
-Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file così come sono.
+A static page, with no framework and no build step: GitHub Pages serves the files as they are.
 
-| File | Cosa contiene |
+| File | What it contains |
 | --- | --- |
-| `index.html` | struttura della pagina |
-| `credits.html`, `js/credits.js` | elenco di tutte le foto, per famiglia |
-| `js/licenses.js` | autore e licenza di una foto, con il link al testo della licenza |
-| `fonts/` | il carattere, salvato qui per non passare da Google |
-| `og.jpg` | anteprima quando si condivide il link. Il suo indirizzo in `index.html` è completo, perché i social non accettano quelli relativi |
-| `docs/` | schermata per il README |
-| `style.css` | tutti gli stili, colori in cima |
-| `logo.svg`, `icon.svg` | logo della testata, senza sfondo, e la stessa figura con lo sfondo per la scheda del browser |
-| `js/app.js` | scelta delle specie, risposta, elenco, fonti e foto |
-| `js/picker.js` | pannello per scegliere una specie: gruppi presi dall'albero e ricerca |
-| `js/fertility.js` | perché i maschi, o tutti e due i sessi, sono sterili |
-| `js/estimate.js` | formula della stima in percentuale |
-| `js/compare.js` | tabella di confronto e, senza un ibrido documentato, la stima con la sua barra |
-| `js/sections.js` | albero e ibridi documentati della famiglia scelta |
-| `js/tree.js` | albero evolutivo: disegno, distanza tra due specie e gruppi. I gruppi senza le due specie scelte diventano una riga sola |
-| `data/families.json` | nome, testi e fonti propri di ogni famiglia |
-| `data/<famiglia>/species.json` | nome comune e scientifico, cromosomi, peso e gravidanza (da AnAge, o dalle fonti in `source`), per id. Un dato non trovato manca: la stima salta peso e gravidanza, e per i cromosomi suppone una differenza che cresce con il tempo dalla separazione; la pagina scrive "Not known" |
-| `data/<famiglia>/tree.json` | albero evolutivo: ogni nodo ha l'età in milioni di anni e, se esiste, il nome del gruppo che ne discende |
-| `data/<famiglia>/hybrids.json` | incroci documentati o dubbi, con padre, madre e id delle fonti |
-| `data/<famiglia>/sources.json` | titolo, provenienza e link di ogni fonte |
-| `data/<famiglia>/credits.json` | autore, licenza e link di ogni foto |
-| `img/` | foto, chiamate con l'id della specie o dell'ibrido: gli id sono unici tra tutte le famiglie |
+| `index.html` | structure of the page |
+| `credits.html`, `js/credits.js` | list of all the photos, by family |
+| `js/licenses.js` | author and license of a photo, with a link to the license text |
+| `fonts/` | the typeface, kept here so that visitors do not go through Google |
+| `og.jpg` | preview shown when the link is shared. Its address in `index.html` is absolute, because social networks do not accept relative ones |
+| `docs/` | screenshot for the README |
+| `style.css` | all the styles, colors at the top |
+| `logo.svg`, `icon.svg` | header logo, with no background, and the same figure with a background for the browser tab |
+| `js/app.js` | choice of the species, answer, list, sources and photos |
+| `js/picker.js` | panel to choose a species: groups taken from the tree, and search |
+| `js/fertility.js` | why the males, or both sexes, are sterile |
+| `js/estimate.js` | formula of the estimate in percent |
+| `js/compare.js` | comparison table and, when there is no documented hybrid, the estimate with its bar |
+| `js/sections.js` | tree and documented hybrids of the chosen family |
+| `js/tree.js` | evolutionary tree: drawing, distance between two species, and groups. Groups without the two chosen species become a single row |
+| `data/families.json` | name, texts and sources specific to each family |
+| `data/<family>/species.json` | common and scientific name, chromosomes, weight and pregnancy (from AnAge, or from the sources in `source`), by id. A value we did not find is left out: the estimate skips weight and pregnancy, and for the chromosomes it assumes a difference that grows with the time since the split; the page says "Not known" |
+| `data/<family>/tree.json` | evolutionary tree: each node has its age in million years and, if there is one, the name of the group that descends from it |
+| `data/<family>/hybrids.json` | documented or doubtful crosses, with father, mother and source ids |
+| `data/<family>/sources.json` | title, origin and link of each source |
+| `data/<family>/credits.json` | author, license and link of each photo |
+| `img/` | photos, named after the id of the species or hybrid: ids are unique across all families |
 
-## Come funziona
+## How it works
 
-- La coppia scelta sta nell'indirizzo: `#padre-madre`, per esempio `#lion-tiger`. La famiglia si ricava dalle due specie.
-- Se la coppia è in `hybrids.json` si mostra quella voce. `bothWays` vale per tutti e due i versi.
-- Il confronto tra le specie si mostra sempre, la stima in percentuale solo se l'ibrido non è documentato. Da 20% in su è plausibile, sotto è improbabile.
-- La stima parte da 90 e scende per ogni differenza: tempo dalla separazione, cromosomi (di più se i numeri sono lontani), peso, gravidanza. Un tentativo fallito (`attemptsFailed`), o una fonte che ritiene l'incrocio impossibile (`believedImpossible`), la dimezza; nel secondo caso la risposta è sempre improbabile. In più, l'incrocio inverso documentato aggiunge 20 punti. `chromosomeWeight` in `families.json` cambia il peso dei cromosomi per una famiglia: tra gli equini è più leggero, perché nascono ibridi anche tra 64 e 32 cromosomi. I pesi sono scelti da noi: sugli ibridi documentati dà valori più alti nell'88% dei confronti tra i felidi e nel 94% tra i canidi, ma ocelot e puma restano al 15%, cane e volpe delle pampas al 20%.
-- `pairNotes` in `families.json` dà un testo e le sue fonti alle coppie senza ibridi noti di cui però si sa qualcosa. Anche qui `attemptsFailed` dimezza la stima.
-- `evidence` in `hybrids.json` dice la prova più forte trovata nelle fonti: `genetics` (DNA o cromosomi), `photo` (foto o esemplare conservato), `reports` (solo testi). Riguarda l'ibrido, non per forza l'animale nella foto della pagina.
-- `whySterile` in `hybrids.json` spiega una sterilità con una causa propria, al posto del testo comune. In `families.json` vale per tutta la famiglia, con le sue fonti.
-- L'albero dei felidi segue Li et al. 2016, le età sono le medie di TimeTree arrotondate. Il gatto domestico parte dal gatto selvatico africano 10.000 anni fa. Dove TimeTree dà la stessa età a più separazioni, i rami partono dallo stesso nodo. Per i canidi simili al lupo TimeTree si contraddice: le età vengono dalla voce Coyote di Wikipedia, le altre da TimeTree. L'otocione parte insieme alle altre volpi, perché su di lui TimeTree si contraddice. Per gli equini le età vengono da Jónsson et al. 2014, a metà degli intervalli; quella dei due cavalli da Wikipedia.
+- The chosen pair is in the address: `#father-mother`, for example `#lion-tiger`. The family follows from the two species.
+- If the pair is in `hybrids.json`, that entry is shown. `bothWays` covers both directions.
+- The comparison between the species is always shown, the estimate only if the hybrid is not documented. From 20% up it is plausible, below that improbable.
+- The estimate starts from 90 and goes down for each difference: time since the split, chromosomes (more if the numbers are far apart), weight, pregnancy. A failed attempt (`attemptsFailed`), or a source that believes the cross impossible (`believedImpossible`), halves it; in the second case the answer is always improbable. A documented hybrid with the parents swapped adds 20 points. `chromosomeWeight` in `families.json` changes how much the chromosomes count in a family: less among equids, where hybrids are born even between 64 and 32 chromosomes. The weights are our choice: documented hybrids get a higher value in 88% of the comparisons among felids and 94% among canids, but ocelot and puma stay at 15%, dog and pampas fox at 20%.
+- `pairNotes` in `families.json` gives a text and its sources to pairs with no known hybrid about which something is known. Here too `attemptsFailed` halves the estimate.
+- `evidence` in `hybrids.json` is the strongest evidence found in the sources: `genetics` (DNA or chromosomes), `photo` (photo or preserved specimen), `reports` (texts only). It is about the hybrid, not necessarily the animal in the photo on the page.
+- `whySterile` in `hybrids.json` explains a sterility with a cause of its own, in place of the common text. In `families.json` it applies to the whole family, with its sources.
+- The felid tree follows Li et al. 2016, and the ages are rounded TimeTree averages. The domestic cat splits from the African wildcat 10,000 years ago. Where TimeTree gives the same age to several splits, the branches start from the same node. TimeTree contradicts itself on the wolf-like canids: their ages come from the Coyote article on Wikipedia, the others from TimeTree. The bat-eared fox starts together with the other foxes, because TimeTree contradicts itself on it too. The ages of the equids come from Jónsson et al. 2014, in the middle of the ranges; the one of the two horses comes from Wikipedia.
 
-## Aggiungere
+## Adding things
 
-- Una famiglia: una voce in `families.json` e la cartella con gli stessi cinque file. I pesi della stima sono controllati su felidi e canidi: con una famiglia nuova vanno ricontrollati.
-- Un ibrido: una voce in `hybrids.json` con le sue fonti in `sources.json`; se c'è la foto, anche `img/` e `credits.json`.
-- Una specie: `species.json`, `tree.json`, la foto e i crediti.
+- A family: an entry in `families.json` and a folder with the same five files. The weights of the estimate were checked on felids and canids: check them again with a new family.
+- A hybrid: an entry in `hybrids.json` with its sources in `sources.json`; if there is a photo, also `img/` and `credits.json`.
+- A species: `species.json`, `tree.json`, the photo and its credits.
 
-## Provarla in locale
+## Running it locally
 
-`python -m http.server`, poi `http://localhost:8000`. Aprire il file direttamente non basta: il browser blocca la lettura dei JSON.
+`python -m http.server`, then `http://localhost:8000`. Opening the file directly is not enough: the browser blocks reading the JSON files.

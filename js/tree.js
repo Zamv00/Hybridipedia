@@ -3,7 +3,7 @@ const ROW = 32;
 
 const hasGroups = node => (node.children ?? []).some(child => child.group || hasGroups(child));
 
-// I gruppi più piccoli con un nome, come Lynx: quelli grandi come Felinae ne contengono altri.
+// The smallest groups with a name, such as Lynx: large ones such as Felinae contain others.
 export const isSmallGroup = node => Boolean(node.group) && !hasGroups(node);
 
 export const speciesIn = node => (typeof node === 'string' ? [node] : node.children.flatMap(speciesIn));
@@ -58,13 +58,13 @@ export function drawTree(svg, tree, species, { a, b, full }) {
   const groups = [];
   let row = 0;
 
-  // Il nome sta sul lato esterno del ramo, dove non passano altre linee.
+  // The name goes on the outer side of the branch, where no other lines pass.
   function placeGroup(node, y, below, bottom) {
     const position = node === tree ? { x: x(node) + 6, y: bottom - 8 } : { x: x(node) - 3, y: y + (below ? 17 : -8), 'text-anchor': 'end' };
     groups.push([node.group, { ...position, class: `group ${node === tree ? 'root' : ''} ${node.genus ? 'genus' : ''}` }]);
   }
 
-  // La data sta dal lato opposto al nome del gruppo. A sinistra della radice non c'è posto.
+  // The date goes on the side opposite the group name. There is no room to the left of the root.
   function placeSplit(node, y, below) {
     lines.dot = { cx: x(node), cy: y, r: 7 };
     const above = node.group ? below : !below;
@@ -92,7 +92,7 @@ export function drawTree(svg, tree, species, { a, b, full }) {
   svg.replaceChildren();
   place(tree);
   drawScale(svg, tree.age, x, ROW * row + 4);
-  // Le linee evidenziate per ultime, altrimenti le grigie le coprono.
+  // Highlighted lines go last, or the gray ones would cover them.
   lines.sort((l, m) => (l.class === 'on') - (m.class === 'on')).forEach(l => add(svg, 'path', l));
   if (lines.dot) add(svg, 'circle', lines.dot);
   for (const [name, attributes] of groups) add(svg, 'text', attributes, name);
