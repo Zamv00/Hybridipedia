@@ -8,6 +8,8 @@ Pagina statica, senza framework né compilazione: GitHub Pages pubblica i file c
 | `credits.html`, `js/credits.js` | elenco di tutte le foto, per famiglia |
 | `js/licenses.js` | autore e licenza di una foto, con il link al testo della licenza |
 | `fonts/` | il carattere, salvato qui per non passare da Google |
+| `og.jpg` | anteprima quando si condivide il link. Il suo indirizzo in `index.html` è completo, perché i social non accettano quelli relativi |
+| `docs/` | schermata per il README |
 | `style.css` | tutti gli stili, colori in cima |
 | `logo.svg`, `icon.svg` | logo della testata, senza sfondo, e la stessa figura con lo sfondo per la scheda del browser |
 | `js/app.js` | scelta delle specie, risposta, elenco, fonti e foto |
