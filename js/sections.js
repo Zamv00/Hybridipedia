@@ -18,13 +18,14 @@ const treeHtml = family =>
   <small>${family.treeNote}</small>
   <details class="help"><summary>How to read this tree</summary><small>A wedge is a whole group drawn as one branch, with the number of its species. ${family.treeHelp}</small></details>`;
 
-function hybridsHtml({ hybrids, species }) {
+function hybridsHtml({ hybrids, species, hybridsNote }) {
   const documented = hybrids.filter(h => h.answer === 'documented');
   const links = list => list.map(h => hybridLink(h, species)).join('');
   return `
     <div class="hybrids with-photo">${links(documented.filter(h => h.photo))}</div>
     <h3>No photo yet</h3>
-    <div class="hybrids">${links(documented.filter(h => !h.photo))}</div>`;
+    <div class="hybrids">${links(documented.filter(h => !h.photo))}</div>
+    ${hybridsNote ? `<p>${hybridsNote}</p>` : ''}`;
 }
 
 export function createSections(treeContainer, hybridContainer) {

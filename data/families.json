@@ -2,6 +2,7 @@
   "felids": {
     "name": "Felids",
     "title": "Can these two felids have a hybrid?",
+    "hybridsNote": "Ligers, tigons and leopons are born only in captivity. Ligers and tigons can have health problems, such as arthritis, cancer and organ failure, and breeding them is controversial (<a href=\"https://en.wikipedia.org/wiki/Liger\">Liger</a>, <a href=\"https://en.wikipedia.org/wiki/Tigon\">Tigon</a> and <a href=\"https://en.wikipedia.org/wiki/Panthera_hybrid\">Panthera hybrid</a> on Wikipedia). Other felid hybrids, such as those between lynxes and bobcats, are also born in the wild.",
     "start": [
       "lion",
       "tiger"

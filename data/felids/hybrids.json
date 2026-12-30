@@ -12,7 +12,7 @@
     "text": "The best known are five cubs born in a Japanese zoo. They had brown spots on a lion-like body, and the males grew a thin mane. The photo shows one of them, now a mounted specimen.",
     "sources": ["wiki-panthera", "messy-leopon"] },
   { "father": "lion", "mother": "leopard", "name": "Lipard", "answer": "documented",
-    "males": "Not known", "females": "Not known", "record": "Italy, 1982", "evidence": "photo",
+    "males": "Not known", "females": "Not known", "record": "Italy, 1982", "evidence": "reports",
     "text": "A female cub was born by surprise near Florence, to a 250 kg lion and a leopardess of 38 kg. The leopon is the same cross with the parents swapped.",
     "sources": ["wiki-panthera", "messy-leopon"] },
   { "father": "jaguar", "mother": "lion", "name": "Jaglion", "answer": "documented", "photo": "jaglion",
