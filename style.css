@@ -26,15 +26,16 @@ small, i { color: var(--soft); font-size: 15px }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
 
 header, .result, .tree, .known, .credits, footer { padding: clamp(24px, 4vw, 52px) max(16px, calc((100% - 1160px) / 2)) }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--band); color: #fff; padding-block: 18px 22px }
-header h1 { flex-basis: 100% }
-.logo { color: #6fb592; display: flex; align-items: center; font-size: 28px; font-weight: 700; line-height: 1.1; text-decoration: none }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; background: var(--band); color: #fff; padding-block: 8px 24px }
+header h1 { flex-basis: 100%; padding-top: 22px; border-top: 1px solid #456a5c }
+.logo { padding-block: 10px; color: #6fb592; display: flex; align-items: center; font-size: 28px; font-weight: 700; line-height: 1.1; text-decoration: none }
 .logo span { color: #ff9a4d }
 .logo img { width: 38px; margin-right: 10px }
 #families:empty { display: none }
-#families { display: flex; gap: 12px }
-#families a { padding: 10px 24px; border: 2px solid #456a5c; border-radius: 10px; color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; transition: scale .15s, border-color .15s }
-#families a[aria-current=true] { background: #c4d6cc; border-color: #c4d6cc; color: #12382c }
+#families { display: flex; align-self: stretch; gap: 32px }
+/* The underline sits on the line below the menu. */
+#families a { display: grid; align-items: center; min-height: 48px; margin-bottom: -1px; border-block: 3px solid transparent; color: #c4d6cc; font-size: 18px; font-weight: 500; text-decoration: none }
+#families a[aria-current=true] { border-bottom-color: #fff; color: #fff; font-weight: 700 }
 
 .pick { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--band); color: #fff; padding-bottom: 20px }
 .pick > div { display: grid; align-content: start }
@@ -47,7 +48,7 @@ header h1 { flex-basis: 100% }
 #swap { position: absolute; left: 50%; top: calc((100vw - 4px) / 6); translate: -50% -50%; width: 56px; height: 56px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--band); color: #c4d6cc; cursor: pointer; transition: scale .15s }
 @media (hover: hover) {
   #swap:hover { scale: 1.1 }
-  #families a:hover { scale: 1.07; border-color: #c4d6cc }
+  #families a:hover { color: #fff }
   .close:hover { border-color: #c4d6cc }
   .species button:enabled:hover { background: color-mix(in srgb, var(--ink) 12%, transparent) }
 }
@@ -161,8 +162,8 @@ a { color: inherit }
 }
 
 @media (max-width: 620px) {
-  #families { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100% }
-  #families a { padding: 10px 0; font-size: 16px; text-align: center }
+  #families { justify-content: space-between; gap: 12px; width: 100% }
+  header h1 { padding-top: 18px }
   #swap { top: calc((100vw - 4px) / 3 - 22px); width: 44px; height: 44px }
   #picker { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0 }
   .species { columns: 2; column-gap: 20px }
@@ -181,5 +182,5 @@ a { color: inherit }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  #swap, #families a, .bar span { transition: none; scale: none !important }
+  #swap, .bar span { transition: none; scale: none !important }
 }
