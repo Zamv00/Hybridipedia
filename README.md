@@ -14,7 +14,7 @@ Pick two animals of the same family and find out whether they can have a hybrid,
 - The page says how we know: genetic tests, photos or preserved specimens, or written reports only. Claims that were never confirmed are marked as such.
 - Pairs with no documented hybrid get an estimate in percent. It comes from our own formula and is not a measurement: it helps to compare pairs, not to predict what would happen.
 
-Found a mistake? Open an issue, with a source if you have one.
+Found a mistake? Tell us in the [Discussions](https://github.com/Zamv00/Hybridipedia/discussions), with a source if you have one.
 
 ## Run it locally
 
