@@ -23,26 +23,38 @@ function groupSpecies({ tree, name }) {
 
 function groupHtml([group, ids], { species }, chosen, other) {
   const buttons = ids.map(id => `
-    <button type="button" value="${id}" data-search="${plain(`${species[id].name} ${species[id].latin} ${group}`)}"
+    <button type="button" value="${id}" data-search="${plain(`${names(species[id])} ${species[id].latin} ${group}`)}"
       ${id === chosen ? 'aria-current="true"' : ''} ${id === other ? 'disabled' : ''}>${capital(species[id].name)}</button>`);
   return `<section><h3>${group}</h3>${buttons.join('')}</section>`;
 }
 
-export function createPicker(dialog) {
+const names = ({ name, aka = [] }) => [name, ...aka].join(' ');
+
+function hybridsHtml(families) {
+  const buttons = families.flatMap(({ hybrids }) => hybrids)
+    .filter(({ answer }) => answer === 'documented')
+    .map(h => `<button type="button" value="${h.father}-${h.mother}" data-hybrid data-search="${plain(names(h))}">${h.name}</button>`);
+  return `<section><h3>Hybrids</h3>${buttons.join('')}</section>`;
+}
+
+export function createPicker(dialog, families) {
   const [heading, search, list, empty] = ['h2', 'input', '.species', '.empty'].map(selector => dialog.querySelector(selector));
   const matches = () => [...list.querySelectorAll('button:not([hidden], :disabled)')];
   let onPick;
 
   function filter() {
     const text = plain(search.value.trim());
-    for (const button of list.querySelectorAll('button')) button.hidden = !button.dataset.search.includes(text);
+    for (const button of list.querySelectorAll('button')) {
+      button.hidden = !button.dataset.search.includes(text) || (!text && 'hybrid' in button.dataset);
+    }
     for (const section of list.children) section.hidden = !section.querySelector('button:not([hidden])');
     empty.hidden = [...list.children].some(section => !section.hidden);
   }
 
   function pick(id) {
     dialog.close();
-    onPick(id);
+    if (id.includes('-')) location.hash = id;
+    else onPick(id);
   }
 
   search.oninput = filter;
@@ -57,7 +69,7 @@ export function createPicker(dialog) {
   return function open({ role, family, chosen, other, then }) {
     onPick = then;
     heading.textContent = `Choose the ${role}`;
-    list.innerHTML = groupSpecies(family).map(group => groupHtml(group, family, chosen, other)).join('');
+    list.innerHTML = groupSpecies(family).map(group => groupHtml(group, family, chosen, other)).join('') + hybridsHtml(families);
     search.value = '';
     filter();
     dialog.showModal();

@@ -1,14 +1,16 @@
 import { estimate, ratio } from './estimate.js';
 import { ageText } from './tree.js';
 
-const PLAUSIBLE_FROM = 20;
+const PLAUSIBLE_FROM = 40;
+const UNLIKELY_FROM = 20;
 const UNDER_FIVE_BAR = 2;
 
 export function estimatePercent(a, b, age, evidence) {
   const exact = estimate(a, b, age, evidence);
   const percent = Math.round(exact / 5) * 5;
   const shown = exact < 5 ? { label: 'Under 5%', bar: UNDER_FIVE_BAR } : { label: `About ${percent}%`, bar: percent };
-  return { ...shown, plausible: percent >= PLAUSIBLE_FROM };
+  const answer = percent >= PLAUSIBLE_FROM ? 'plausible' : percent >= UNLIKELY_FROM ? 'unlikely' : 'improbable';
+  return { ...shown, answer };
 }
 
 function closeness(value, similarUpTo, farFrom) {

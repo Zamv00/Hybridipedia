@@ -25,7 +25,8 @@ const ANSWERS = {
   documented: 'Documented',
   doubtful: 'Claimed, never confirmed',
   plausible: 'Never documented, but plausible',
-  improbable: 'Improbable',
+  unlikely: 'Never documented, and unlikely',
+  improbable: 'Never documented, and very unlikely',
 };
 
 const EVIDENCE = {
@@ -57,18 +58,19 @@ function findNote() {
   });
 }
 
-function unrecorded(opposite, note, plausible) {
+const NO_RECORD = {
+  plausible: () => 'We have found no record of this cross, but the two species have enough in common to make it possible.',
+  unlikely: () => 'We have found no record of this cross. The two species still have something in common, but the differences weigh more.',
+  improbable: family => `We have found no record of this cross, and the two species are very different. ${family.distantPairs}`,
+};
+
+function unrecorded(opposite, note, answer) {
   if (opposite) return {
     text: `The opposite cross is documented: it is the ${opposite.name}. With the parents this way round we have found no record.`,
     sources: opposite.sources,
   };
   if (note) return note;
-  return {
-    text: plausible
-      ? 'We have found no record of this cross, but the two species have enough in common to make it possible.'
-      : `We have found no record of this cross, and the two species are very different. ${family.distantPairs}`,
-    sources: family.noRecordSources,
-  };
+  return { text: NO_RECORD[answer](family), sources: family.noRecordSources };
 }
 
 function findResult(age) {
@@ -82,7 +84,8 @@ function findResult(age) {
   const opposite = findOpposite();
   const note = findNote();
   const guess = estimatePercent(...parents, { oppositeBorn: Boolean(opposite), attemptsFailed: known?.attemptsFailed || note?.attemptsFailed || note?.believedImpossible, chromosomeWeight: family.chromosomeWeight });
-  const result = { answer: guess.plausible && !note?.believedImpossible ? 'plausible' : 'improbable', ...(known ?? unrecorded(opposite, note, guess.plausible)) };
+  const answer = note?.believedImpossible ? 'improbable' : guess.answer;
+  const result = { answer, ...(known ?? unrecorded(opposite, note, answer)) };
   return { ...result, comparison: estimateHtml(...parents, guess, family), comparisonSources };
 }
 
@@ -137,6 +140,7 @@ function showParent(role, id) {
 function render() {
   const age = splitAge(tree, father, mother);
   const result = findResult(age);
+  document.title = `${result.name ?? `${title(father)} and ${species[mother].name}`} - Hybridipedia`;
   showParent('father', father);
   showParent('mother', mother);
   $('result').innerHTML = resultHtml(result);
@@ -149,7 +153,6 @@ function render() {
 function showFamily(next) {
   family = next;
   ({ species, tree, hybrids, sources, credits } = family);
-  document.title = `${family.name} - Hybridipedia`;
   $('title').textContent = family.title;
   [...$('families').children].forEach((a, i) => a.setAttribute('aria-current', families[i] === family));
 }
@@ -164,7 +167,7 @@ function readHash() {
   render();
 }
 
-const openPicker = createPicker($('picker'));
+const openPicker = createPicker($('picker'), families);
 $('father').onclick = () => openPicker({ role: 'father', family, chosen: father, other: mother, then: id => { location.hash = `${id}-${mother}`; } });
 $('mother').onclick = () => openPicker({ role: 'mother', family, chosen: mother, other: father, then: id => { location.hash = `${father}-${id}`; } });
 // The answer is far above the list: without scrolling back nobody would see that it changed.

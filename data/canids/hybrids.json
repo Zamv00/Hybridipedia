@@ -1,5 +1,5 @@
 [
-  { "father": "wolf", "mother": "dog", "bothWays": true, "name": "Wolfdog", "answer": "documented", "photo": "wolfdog",
+  { "father": "wolf", "mother": "dog", "bothWays": true, "name": "Wolfdog", "aka": ["wolf-dog hybrid"], "answer": "documented", "photo": "wolfdog",
     "males": "Fertile", "females": "Fertile", "record": "Wild and captivity, first recorded in Great Britain in 1766", "evidence": "genetics",
     "text": "The dog descends from the wolf, so the two still breed without trouble. In the wild the mother is usually the wolf, but in Estonia and Latvia DNA also showed the opposite. Breeds such as the Czechoslovakian Wolfdog come from this cross. The photo shows a cross between an Arctic wolf and an Alaskan Malamute.",
     "sources": ["wiki-wolfdog", "hindrikson", "wiki-canid"] },
@@ -7,7 +7,7 @@
     "males": "Fertile", "females": "Fertile", "record": "Wild and captivity, since pre-Columbian Mexico", "evidence": "photo",
     "text": "In Teotihuacan people crossed coyotes with dogs to get tough and loyal guardians. In a study of the 1950s a coyote and a terrier had six pups, and these had pups of their own. In the wild it is uncommon, also because the hybrids mate in December, about two months before coyotes.",
     "sources": ["wiki-coydog", "wiki-canid", "mengel", "wheeldon"] },
-  { "father": "dog", "mother": "coyote", "name": "Dogote", "answer": "documented", "photo": "dogote",
+  { "father": "dog", "mother": "coyote", "name": "Dogote", "aka": ["doyote", "coydog"], "answer": "documented", "photo": "dogote",
     "males": "Can be fertile", "females": "Can be fertile", "record": "Captivity, and wild in eastern North America", "evidence": "genetics",
     "text": "Same two species as the coydog, with the parents swapped. It is also called doyote. Eastern coyotes carry a piece of DNA that passes only from father to son and comes from dogs: so male hybrids had young with coyotes. The photo, from a book of 1951, shows a captive coyote nursing the pups she had with a dog.",
     "sources": ["wiki-coydog", "wheeldon", "gray"] },

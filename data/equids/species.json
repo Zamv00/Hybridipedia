@@ -1,11 +1,11 @@
 {
-  "horse": { "name": "horse", "latin": "Equus caballus", "chromosomes": 64, "kg": 300, "pregnancy": 337 },
-  "przewalski": { "name": "Przewalski's horse", "latin": "Equus przewalskii", "chromosomes": 66, "kg": 300, "source": "wiki-przewalski" },
-  "donkey": { "name": "donkey", "latin": "Equus asinus", "chromosomes": 62, "kg": 165, "pregnancy": 359 },
-  "wildass": { "name": "African wild ass", "latin": "Equus africanus", "chromosomes": 62, "kg": 250, "source": "wiki-wildass" },
-  "onager": { "name": "onager", "latin": "Equus hemionus", "chromosomes": 56, "kg": 230, "pregnancy": 339 },
-  "kiang": { "name": "kiang", "latin": "Equus kiang", "chromosomes": 52, "kg": 275, "pregnancy": 299 },
-  "plainszebra": { "name": "plains zebra", "latin": "Equus quagga", "chromosomes": 44, "kg": 280, "pregnancy": 365 },
+  "horse": { "name": "horse", "aka": ["pony"], "latin": "Equus caballus", "chromosomes": 64, "kg": 300, "pregnancy": 337 },
+  "przewalski": { "name": "Przewalski's horse", "aka": ["takhi"], "latin": "Equus przewalskii", "chromosomes": 66, "kg": 300, "source": "wiki-przewalski" },
+  "donkey": { "name": "donkey", "aka": ["ass", "burro"], "latin": "Equus asinus", "chromosomes": 62, "kg": 165, "pregnancy": 359 },
+  "wildass": { "name": "African wild ass", "aka": ["Somali wild ass", "Nubian wild ass"], "latin": "Equus africanus", "chromosomes": 62, "kg": 250, "source": "wiki-wildass" },
+  "onager": { "name": "onager", "aka": ["Asiatic wild ass", "hemione", "kulan"], "latin": "Equus hemionus", "chromosomes": 56, "kg": 230, "pregnancy": 339 },
+  "kiang": { "name": "kiang", "aka": ["Tibetan wild ass"], "latin": "Equus kiang", "chromosomes": 52, "kg": 275, "pregnancy": 299 },
+  "plainszebra": { "name": "plains zebra", "aka": ["Burchell's zebra", "quagga"], "latin": "Equus quagga", "chromosomes": 44, "kg": 280, "pregnancy": 365 },
   "grevyszebra": { "name": "Grévy's zebra", "latin": "Equus grevyi", "chromosomes": 46, "kg": 384, "pregnancy": 406 },
   "mountainzebra": { "name": "mountain zebra", "latin": "Equus zebra", "chromosomes": 32, "kg": 296, "pregnancy": 362 }
 }

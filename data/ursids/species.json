@@ -1,10 +1,10 @@
 {
   "polarbear": { "name": "polar bear", "latin": "Ursus maritimus", "chromosomes": 74, "kg": 475 },
-  "brownbear": { "name": "brown bear", "latin": "Ursus arctos", "chromosomes": 74, "kg": 278 },
+  "brownbear": { "name": "brown bear", "aka": ["grizzly", "Kodiak bear"], "latin": "Ursus arctos", "chromosomes": 74, "kg": 278 },
   "americanblack": { "name": "American black bear", "latin": "Ursus americanus", "chromosomes": 74, "kg": 154 },
-  "asiaticblack": { "name": "Asiatic black bear", "latin": "Ursus thibetanus", "chromosomes": 74, "kg": 104 },
-  "sunbear": { "name": "sun bear", "latin": "Helarctos malayanus", "chromosomes": 74, "kg": 46 },
+  "asiaticblack": { "name": "Asiatic black bear", "aka": ["moon bear", "Asian black bear"], "latin": "Ursus thibetanus", "chromosomes": 74, "kg": 104 },
+  "sunbear": { "name": "sun bear", "aka": ["honey bear"], "latin": "Helarctos malayanus", "chromosomes": 74, "kg": 46 },
   "slothbear": { "name": "sloth bear", "latin": "Melursus ursinus", "chromosomes": 74, "kg": 100 },
-  "spectacledbear": { "name": "spectacled bear", "latin": "Tremarctos ornatus", "chromosomes": 52, "kg": 109 },
-  "giantpanda": { "name": "giant panda", "latin": "Ailuropoda melanoleuca", "chromosomes": 42, "kg": 118 }
+  "spectacledbear": { "name": "spectacled bear", "aka": ["Andean bear"], "latin": "Tremarctos ornatus", "chromosomes": 52, "kg": 109 },
+  "giantpanda": { "name": "giant panda", "aka": ["panda bear"], "latin": "Ailuropoda melanoleuca", "chromosomes": 42, "kg": 118 }
 }
