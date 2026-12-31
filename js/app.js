@@ -177,6 +177,10 @@ $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 if (families.length > 1) {
   $('families').innerHTML = families.map(f => `<a href="#${f.start.join('-')}">${f.name}</a>`).join('');
 }
-addEventListener('hashchange', readHash);
+addEventListener('hashchange', () => {
+  readHash();
+  // Missing if an ad blocker stops it.
+  window.goatcounter?.count?.({ path: `${father}-${mother}`, title: document.title, event: true });
+});
 showFamily(family);
 readHash();

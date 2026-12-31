@@ -30,6 +30,7 @@ A static page, with no framework and no build step: GitHub Pages serves the file
 ## How it works
 
 - The chosen pair is in the address: `#father-mother`, for example `#lion-tiger`. The family follows from the two species.
+- GoatCounter counts the visits, and each change of pair as an event such as `lion-tiger`. It is the only outside service, allowed in the Content Security Policy of the two pages.
 - If the pair is in `hybrids.json`, that entry is shown. `bothWays` covers both directions.
 - The comparison between the species is always shown, the estimate only if the hybrid is not documented. From 40% up it is plausible, from 20% unlikely, below that very unlikely.
 - The estimate starts from 90 and goes down for each difference: time since the split, chromosomes (more if the numbers are far apart), weight, pregnancy. A failed attempt (`attemptsFailed`), or a source that believes the cross impossible (`believedImpossible`), halves it; in the second case the answer is always very unlikely. A documented hybrid with the parents swapped adds 20 points. `chromosomeWeight` in `families.json` changes how much the chromosomes count in a family: less among equids, where hybrids are born even between 64 and 32 chromosomes. The weights are our choice: documented hybrids get a higher value in 88% of the comparisons among felids and 93% among canids, but only 54% among equids, where almost all the pairs have had hybrids. Ocelot and puma stay at 15%, dog and pampas fox at 20%.
