@@ -163,6 +163,8 @@ a { color: inherit }
 }
 
 @media (max-width: 620px) {
+  #families { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100% }
+  #families a { padding: 10px 0; font-size: 16px; text-align: center }
   #swap { top: calc((100vw - 4px) / 3 - 22px); width: 44px; height: 44px }
   #picker { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0 }
   .species { columns: 2; column-gap: 20px }

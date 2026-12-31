@@ -1,0 +1,13 @@
+{
+  "gray": { "title": "Mammalian Hybrids: a check-list with bibliography", "where": "A. P. Gray, Commonwealth Agricultural Bureaux, 1954", "url": "https://wellcomecollection.org/works/rc69cy96" },
+  "pongracz": { "title": "Recent Hybridization between a Polar Bear and Grizzly Bears in the Canadian Arctic", "where": "J. D. Pongracz et al., Arctic, 2017", "url": "https://doi.org/10.14430/arctic4643" },
+  "kumar": { "title": "The evolutionary history of bears is characterized by gene flow across species", "where": "V. Kumar et al., Scientific Reports, 2017", "url": "https://doi.org/10.1038/srep46487" },
+  "genomes": { "title": "Chromosome-scale Genomes Show Rapid Diversification and Ancient Gene Flow Among Bear Species, also for the number of chromosomes", "where": "Genome Biology and Evolution, 2025", "url": "https://doi.org/10.1093/gbe/evaf188" },
+  "freethebears": { "title": "A Rare Hybrid Bear Discovery", "where": "Free the Bears", "url": "https://freethebears.org/blogs/research/a-rare-hybrid-bear-discovery" },
+  "anage-weight": { "title": "AnAge database, for weight", "where": "Human Ageing Genomic Resources", "url": "https://genomics.senescence.info/species/" },
+  "wiki-ursid": { "title": "Ursid hybrid", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ursid_hybrid" },
+  "wiki-grolar": { "title": "Grizzly-polar bear hybrid", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Grizzly%E2%80%93polar_bear_hybrid" },
+  "wiki-americanblack": { "title": "American black bear", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/American_black_bear" },
+  "wiki-sunbear": { "title": "Sun bear", "where": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Sun_bear" },
+  "messy-bears": { "title": "Hybrid bears", "where": "Messybeast, with long passages from the original articles", "url": "http://messybeast.com/genetics/hybrid-bears.htm" }
+}

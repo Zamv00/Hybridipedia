@@ -34,7 +34,7 @@ function tableHtml(a, b, age) {
         <tbody>
           ${factRow('Chromosomes', a.chromosomes, b.chromosomes, '', (x, y) => (x === y ? 'Same' : 'Different'))}
           ${factRow('Weight', a.kg, b.kg, ' kg', (x, y) => closeness(ratio(x, y), 1.5, 4))}
-          ${factRow('Pregnancy', a.pregnancy, b.pregnancy, ' days', (x, y) => closeness(ratio(x, y), 1.08, 1.3))}
+          ${a.pregnancy || b.pregnancy ? factRow('Pregnancy', a.pregnancy, b.pregnancy, ' days', (x, y) => closeness(ratio(x, y), 1.08, 1.3)) : ''}
           <tr><th scope="row">Split</th><td colspan="2">${ageText(age)}</td><td class="${age < 7 ? '' : 'apart'}">${age < 7 ? 'Close relatives' : 'Distant'}</td></tr>
         </tbody>
       </table>`;

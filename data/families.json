@@ -243,5 +243,49 @@
     ],
     "treeNote": "Dates from <a href=\"https://doi.org/10.1073/pnas.1412627111\">Jónsson et al. 2014</a>, in the middle of the range they give. Horses from <a href=\"https://en.wikipedia.org/wiki/Przewalski%27s_horse\">Wikipedia</a>.",
     "treeHelp": "The three zebras start together because the study gives one date for all of them. The two horses split between 38,000 and 160,000 years ago: 100,000 is our choice. The donkey was tamed from the African wild ass much later than the date shown, which is the split between its ancestors and the wild asses of Somalia. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
+  },
+  "ursids": {
+    "name": "Ursids",
+    "title": "Can these two bears have a hybrid?",
+    "start": [
+      "brownbear",
+      "polarbear"
+    ],
+    "young": "cub",
+    "distantPairs": "One distant pair has still managed it: a spectacled bear and an Asiatic black bear.",
+    "noRecordSources": [
+      "wiki-ursid",
+      "gray"
+    ],
+    "comparisonSources": [
+      "anage-weight",
+      "genomes"
+    ],
+    "estimateLimits": "For bears we leave pregnancy out: the embryo waits for months before it starts to grow, so its length says little. The formula misses the most distant hybrid: spectacled bear and Asiatic black bear would get only 5%, and their cubs were born.",
+    "pairNotes": [
+      {
+        "groups": [
+          [
+            "giantpanda"
+          ],
+          [
+            "polarbear",
+            "brownbear",
+            "americanblack",
+            "asiaticblack",
+            "sunbear",
+            "slothbear",
+            "spectacledbear"
+          ]
+        ],
+        "text": "We have found no record of this cross. The giant panda split from the other bears almost 19 million years ago and has only 42 chromosomes: according to Wikipedia it is not expected to have hybrids with them.",
+        "sources": [
+          "wiki-ursid"
+        ],
+        "believedImpossible": true
+      }
+    ],
+    "treeNote": "Dates from a <a href=\"https://doi.org/10.1093/gbe/evaf188\">study of 2025</a> on the DNA of all the bears. The splits of the spectacled bear and of the American black bear are median dates from <a href=\"https://timetree.org\">TimeTree</a>. Studies disagree by millions of years.",
+    "treeHelp": "The Asiatic black bear, the sun bear and the sloth bear start together with the northern bears because their order is uncertain: their ancestors split quickly and kept having hybrids, so different parts of their DNA tell different stories. The faded names are the groups that descend from each common ancestor, not the ancestors themselves."
   }
 }

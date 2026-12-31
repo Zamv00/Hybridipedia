@@ -1,0 +1,11 @@
+{ "age": 18.7, "group": "Living bears", "children": [
+  { "age": 15.0, "children": [
+    { "age": 4.34, "group": "Ursinae", "children": [
+      { "age": 2.6, "children": [
+        { "age": 0.4, "children": ["polarbear", "brownbear"] },
+        "americanblack" ] },
+      "asiaticblack",
+      "sunbear",
+      "slothbear" ] },
+    "spectacledbear" ] },
+  "giantpanda" ] }

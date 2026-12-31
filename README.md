@@ -1,6 +1,6 @@
 # Hybridipedia
 
-Pick two animals of the same family and find out whether they can have a hybrid, what it is like, and why. So far it covers felids, canids and equids.
+Pick two animals of the same family and find out whether they can have a hybrid, what it is like, and why. So far it covers felids, canids, equids and bears.
 
 **[Open the site](https://zamv00.github.io/Hybridipedia/)**
 

@@ -1,0 +1,47 @@
+{
+ "polarbear": {
+  "by": "Alan Wilson",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
+ },
+ "brownbear": {
+  "by": "Yathin S Krishnappa",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg"
+ },
+ "americanblack": {
+  "by": "Jim Martin",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_bear_Yellowstone_NP_2008.jpg"
+ },
+ "asiaticblack": {
+  "by": "Guérin Nicolas (cropped)",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_3_(Wroclaw_zoo).JPG"
+ },
+ "sunbear": {
+  "by": "Rushenb",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sun-bear.jpg"
+ },
+ "slothbear": {
+  "by": "Asiir",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Sloth_Bear_Washington_DC.JPG"
+ },
+ "spectacledbear": {
+  "by": "Wilfredo Rodríguez",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tremarctos_ornatus_in_Jardim_Zool%C3%B3gico_de_Curitiba.jpg"
+ },
+ "giantpanda": {
+  "by": "J. Patrick Fischer",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
+ },
+ "pizzly": {
+  "by": "Corradox",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Grolar.JPG"
+ }
+}
