@@ -1,6 +1,8 @@
 import { isSmallGroup } from './tree.js';
 
 const capital = text => text[0].toUpperCase() + text.slice(1);
+// Nobody types the accent of Grévy's, and phones write a curly apostrophe.
+const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2019]/g, '');
 
 // Species outside any small group, such as the manul, go at the end with the others.
 function groupSpecies({ tree, name }) {
@@ -21,7 +23,7 @@ function groupSpecies({ tree, name }) {
 
 function groupHtml([group, ids], { species }, chosen, other) {
   const buttons = ids.map(id => `
-    <button type="button" value="${id}" data-search="${`${species[id].name} ${species[id].latin} ${group}`.toLowerCase()}"
+    <button type="button" value="${id}" data-search="${plain(`${species[id].name} ${species[id].latin} ${group}`)}"
       ${id === chosen ? 'aria-current="true"' : ''} ${id === other ? 'disabled' : ''}>${capital(species[id].name)}</button>`);
   return `<section><h3>${group}</h3>${buttons.join('')}</section>`;
 }
@@ -32,7 +34,7 @@ export function createPicker(dialog) {
   let onPick;
 
   function filter() {
-    const text = search.value.trim().toLowerCase();
+    const text = plain(search.value.trim());
     for (const button of list.querySelectorAll('button')) button.hidden = !button.dataset.search.includes(text);
     for (const section of list.children) section.hidden = !section.querySelector('button:not([hidden])');
     empty.hidden = [...list.children].some(section => !section.hidden);

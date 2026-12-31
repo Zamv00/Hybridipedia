@@ -13,8 +13,11 @@ async function loadFamily([id, texts]) {
   return { ...texts, ...Object.fromEntries(FILES.map((file, i) => [file, data[i]])) };
 }
 
-const families = await Promise.all(Object.entries(await load('families')).map(loadFamily));
 const $ = id => document.getElementById(id);
+const families = await load('families').then(all => Promise.all(Object.entries(all).map(loadFamily))).catch(error => {
+  $('result').textContent = 'The data could not be loaded. Check your connection and reload the page.';
+  throw error;
+});
 const capital = text => text[0].toUpperCase() + text.slice(1);
 const title = id => capital(species[id].name);
 
@@ -153,7 +156,7 @@ function showFamily(next) {
 
 function readHash() {
   const [f, m] = location.hash.slice(1).split('-');
-  const found = families.find(({ species }) => species[f] && species[m]);
+  const found = families.find(({ species }) => Object.hasOwn(species, f) && Object.hasOwn(species, m));
   if (found && f !== m) {
     if (found !== family) showFamily(found);
     [father, mother] = [f, m];
@@ -165,7 +168,7 @@ const openPicker = createPicker($('picker'));
 $('father').onclick = () => openPicker({ role: 'father', family, chosen: father, other: mother, then: id => { location.hash = `${id}-${mother}`; } });
 $('mother').onclick = () => openPicker({ role: 'mother', family, chosen: mother, other: father, then: id => { location.hash = `${father}-${id}`; } });
 // The answer is far above the list: without scrolling back nobody would see that it changed.
-$('known').onclick = ({ target }) => { if (target.closest('a')) $('result').scrollIntoView(); };
+$('known').onclick = ({ target }) => { if (target.closest('.hybrids a')) $('result').scrollIntoView(); };
 $('swap').onclick = () => { location.hash = `${mother}-${father}`; };
 
 if (families.length > 1) {

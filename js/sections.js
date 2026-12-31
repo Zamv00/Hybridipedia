@@ -49,7 +49,7 @@ export function createSections(treeContainer, hybridContainer) {
   }
 
   function markChosen() {
-    for (const link of hybridContainer.querySelectorAll('a')) {
+    for (const link of hybridContainer.querySelectorAll('.hybrids a')) {
       const chosen = link.dataset.pairs.split(' ').includes(`${pair.father}-${pair.mother}`);
       link.setAttribute('aria-current', chosen);
     }
